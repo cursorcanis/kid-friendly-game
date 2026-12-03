@@ -1,7 +1,7 @@
 # Handoff: The Squire's Adventure (kid-safe copy)
 
-Preliminary, written 2026-12-04 just after midnight in case the session's usage
-runs out overnight. Start here next session in **this folder**
+Written the night of 2026-12-03/04 when the owner paused for the day. Start
+here next session in **this folder**
 (`C:\Users\alfre\Desktop\_desktop\_projects\_kid_safe_game`).
 
 Repo: https://github.com/cursorcanis/kid-friendly-game (pushed). It is a
@@ -32,6 +32,9 @@ The steps I had offered, all requested:
 
 ## Rendering on alea overnight: the kid music
 
+At hand-off (00:20): 1 rendering, 11 queued, 0 finished; each XL theme takes
+roughly 30-40 minutes, so all 14 should be done by morning if alea holds.
+
 `tools/comfy_music.py` has `KID_PIECES` (cheerful themes for town, forest,
 rooms, cavern, desert, castle, mountain; castle's key changed to C major after
 "B flat major" was rejected). 14 jobs (7 themes x seeds 3001, 3002, XL turbo)
@@ -53,6 +56,27 @@ queue is empty, re-submits every job whose mp3 is not yet in
    `tools/music_loop.py` (Windows `python.exe`; it needs numpy) and match the
    others' loudness (~-18 dB mean, `--gain`). `ambience_town` also plays on the
    menu.
+
+## Order for tomorrow
+
+1. Collect the music (above), show the owner both seeds of each theme, loop the
+   picks into the game.
+2. **Kid-friendly in-game screens.** The HUD text (`scripts/view/hud_text.gd`),
+   hotbar (`ui/hotbar_slot.gd`), bag and equipment (`ui/inventory_panel.gd`,
+   `ui/item_grid_view.gd`), character sheet (`ui/character_panel.gd`), pause
+   menu (`ui/options_panel.gd`), stash and vendor panels all still use the
+   original's dark, square style. Restyle them like the start menu: Fredoka
+   (`main_menu.gd::_font()`), rounded `StyleBoxFlat` panels with soft shadows,
+   bright colours, big readable text. Drive each panel from a test before
+   trusting it on screen (CLAUDE.md gotchas); check with
+   `godot --path . res://scenes/main_menu.tscn --write-movie ...` or the
+   run-arpg driver.
+3. **Desktop shortcut with its own icon**: make a kid icon (e.g. from
+   `resources/sprites/portrait_squire_se.png` on a bright round badge), set
+   `config/icon` and `windows_native_icon` in project.godot, and create a
+   Windows shortcut that runs `godot --path <this folder>` (the original game's
+   shortcut is the pattern; see the original repo's NOTES.md).
+4. Commit and push to cursorcanis/kid-friendly-game after each step.
 
 ## Notes
 

@@ -86,6 +86,32 @@ PIECES = {
         "bpm": 68, "key": "E minor", "time": "3", "seconds": 120.0,
     },
 }
+# The Squire's Adventure (kid-safe copy, 2026-12-04): cheerful, playful themes
+# for each kind of floor, in place of the original's dark score. Bright major
+# keys, gentle tempos, storybook instruments; no menace.
+KID_PIECES = {
+    "town": "cheerful playful village theme for a children's adventure game, bright and bouncy, "
+            "ukulele and glockenspiel melody, pizzicato strings, light hand claps, whistling, happy and sunny",
+    "rooms": "playful curious dungeon exploring theme for a children's game, tiptoeing and cheeky, "
+             "pizzicato strings, bassoon and xylophone, light woodblock, mischievous but friendly, not scary",
+    "cavern": "gentle wondrous cave theme for a children's game, sparkling and magical, music box and "
+              "celesta melody, soft marimba, glittering harp, calm and curious, not scary",
+    "forest": "happy forest adventure theme for a children's game, sunny woodland, flute and recorder "
+              "melody, acoustic guitar, birdsong, light tambourine, carefree and bouncy",
+    "desert": "jolly desert caravan theme for a children's game, sunny and playful, plucked oud and "
+              "mandolin melody, hand drums, finger cymbals, bouncy and cheerful",
+    "castle": "brave little knight castle theme for a children's game, heroic and playful, toy trumpet "
+              "fanfare, snare drum march, pizzicato strings, glockenspiel, proud and cheerful",
+    "mountain": "uplifting mountain climb theme for a children's game, bright and hopeful, pan flute and "
+                "accordion melody, acoustic guitar, light percussion, airy and happy",
+}
+KID_META = {"town": (108, "C major", "4"), "rooms": (96, "F major", "4"), "cavern": (84, "G major", "3"),
+            "forest": (112, "D major", "4"), "desert": (104, "A major", "4"), "castle": (112, "C major", "4"),
+            "mountain": (100, "E major", "3")}
+for _bed, _tags in KID_PIECES.items():
+    _bpm, _key, _time = KID_META[_bed]
+    PIECES["kid_" + _bed] = {"tags": _tags, "bpm": _bpm, "key": _key, "time": _time, "seconds": 120.0}
+
 SEEDS = (3001, 3002, 3003, 3004)
 
 

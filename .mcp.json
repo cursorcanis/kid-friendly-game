@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "godot-mcp": {
+      "command": "node",
+      "args": [
+        "C:/Users/alfre/.local/share/godot-mcp/dist/index.js",
+        "--project",
+        "C:/Users/alfre/Desktop/_desktop/_projects/_diablo_style_claude_generated_game",
+        "--port",
+        "6550"
+      ]
+    }
+  }
+}

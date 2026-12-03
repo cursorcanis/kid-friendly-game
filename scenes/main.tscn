@@ -1,0 +1,202 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scripts/view/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/view/world_view.gd" id="2_world"]
+[ext_resource type="Script" path="res://scripts/view/entity_view.gd" id="3_entity"]
+[ext_resource type="Script" path="res://scripts/view/ui/inventory_panel.gd" id="4_inventory"]
+[ext_resource type="Script" path="res://scripts/view/ui/character_panel.gd" id="5_character"]
+[ext_resource type="Script" path="res://scripts/view/ui/minimap.gd" id="6_minimap"]
+[ext_resource type="Script" path="res://scripts/view/ui/stash_panel.gd" id="7_stash"]
+[ext_resource type="Script" path="res://scripts/view/ui/vendor_panel.gd" id="8_vendor"]
+[ext_resource type="Script" path="res://scripts/view/ui/options_panel.gd" id="9_options"]
+[ext_resource type="Script" path="res://scripts/view/ui/resource_orb.gd" id="10_orb"]
+[ext_resource type="Script" path="res://scripts/view/ui/hotbar.gd" id="11_hotbar"]
+[ext_resource type="Script" path="res://scripts/view/occluder_view.gd" id="12_occluder"]
+[ext_resource type="Script" path="res://scripts/view/silhouette_view.gd" id="40_silhouette"]
+[ext_resource type="Script" path="res://scripts/view/ambience_view.gd" id="13_ambience"]
+[ext_resource type="Script" path="res://scripts/view/gloom_view.gd" id="14_gloom"]
+[ext_resource type="Script" path="res://scripts/view/audio_view.gd" id="15_audio"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hud"]
+font_size = 15
+outline_size = 4
+outline_color = Color(0, 0, 0, 0.75)
+
+; The pause menu is a PanelContainer now, and the fallback theme's panel style
+; is transparent -- without this the game shows straight through the menu.
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.06, 0.06, 0.08, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.4, 0.48, 1)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="WorldView" type="Node2D" parent="."]
+script = ExtResource("2_world")
+
+; Between the floor and the actors on purpose: the pools light the ground and
+; actors stand *in* them rather than under them.
+[node name="AmbienceView" type="Node2D" parent="."]
+script = ExtResource("13_ambience")
+
+[node name="EntityView" type="Node2D" parent="."]
+script = ExtResource("3_entity")
+
+[node name="OccluderView" type="Node2D" parent="."]
+script = ExtResource("12_occluder")
+
+; Outlines of figures a tree or bush hides, over everything in the world.
+[node name="SilhouetteView" type="Node2D" parent="."]
+script = ExtResource("40_silhouette")
+
+; Every sound in the game comes out of here. A Node2D so its positioned players
+; live in world space and pan against the camera like everything else drawn.
+[node name="AudioView" type="Node2D" parent="."]
+script = ExtResource("15_audio")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+; First child of the HUD so it covers the dungeon and everything in it while
+; staying under every panel. mouse_filter=2 is IGNORE -- a full-screen Control
+; that takes input is a character that will not walk anywhere.
+[node name="GloomView" type="Control" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("14_gloom")
+
+[node name="FpsLabel" type="Label" parent="HUD"]
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 320.0
+offset_bottom = 80.0
+text = "starting..."
+label_settings = SubResource("LabelSettings_hud")
+
+[node name="BottomBar" type="HBoxContainer" parent="HUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -104.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 18
+alignment = 1
+mouse_filter = 2
+
+[node name="LifeOrb" type="Control" parent="HUD/BottomBar"]
+custom_minimum_size = Vector2(92, 92)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("10_orb")
+kind = 0
+
+[node name="Hotbar" type="HBoxContainer" parent="HUD/BottomBar"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("11_hotbar")
+
+[node name="ManaOrb" type="Control" parent="HUD/BottomBar"]
+custom_minimum_size = Vector2(92, 92)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("10_orb")
+kind = 1
+
+[node name="InventoryPanel" type="Control" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -220.0
+offset_right = 350.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_inventory")
+
+[node name="CharacterPanel" type="Control" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -250.0
+offset_right = 380.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_character")
+
+[node name="Minimap" type="Control" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -272.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 192.0
+grow_horizontal = 0
+mouse_filter = 2
+script = ExtResource("6_minimap")
+
+[node name="StashPanel" type="Control" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -250.0
+offset_right = 440.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_stash")
+
+[node name="VendorPanel" type="Control" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -250.0
+offset_right = 380.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("8_vendor")
+
+[node name="OptionsPanel" type="PanelContainer" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -180.0
+offset_right = 400.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+script = ExtResource("9_options")

@@ -1,0 +1,15 @@
+# The repository stores every text file with LF. A Windows editor saving the
+# tree as CRLF once produced 5898 whitespace-only line changes across 62 files
+# that `git diff` reported as real edits; `--ignore-all-space` came back empty.
+# `text=auto eol=lf` normalises on commit and checks out LF, so that cannot
+# recur regardless of the local core.autocrlf setting.
+* text=auto eol=lf
+
+# Hooks run under Git Bash; CRLF breaks the shebang and line parsing.
+*.sh text eol=lf
+*.py text eol=lf
+
+# Assets git must never line-ending-convert or diff as text.
+*.png binary
+*.ttf binary
+*.fnt binary

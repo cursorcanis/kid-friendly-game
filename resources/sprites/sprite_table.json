@@ -1,0 +1,1040 @@
+{
+  "castle_banner": {
+    "front": {
+      "path": "res://resources/sprites/castle_banner_se.png",
+      "feet": [
+        22.0,
+        91.2
+      ],
+      "source": "_comfyui_generated_assets/_props/castle_banner_seed4004_fix.png"
+    }
+  },
+  "castle_pillar": {
+    "front": {
+      "path": "res://resources/sprites/castle_pillar_se.png",
+      "feet": [
+        26.0,
+        85.5
+      ],
+      "source": "_comfyui_generated_assets/_props/castle_pillar_seed4001.png"
+    }
+  },
+  "castle_statue": {
+    "front": {
+      "path": "res://resources/sprites/castle_statue_se.png",
+      "feet": [
+        26.0,
+        80.0
+      ],
+      "source": "_comfyui_generated_assets/_props/castle_statue_seed4004_fix.png"
+    }
+  },
+  "desert_barrel": {
+    "front": {
+      "path": "res://resources/sprites/desert_barrel_se.png",
+      "feet": [
+        21.5,
+        42.0
+      ],
+      "source": "_comfyui_generated_assets/_props/desert_barrel_seed4001.png"
+    }
+  },
+  "desert_boulders": {
+    "front": {
+      "path": "res://resources/sprites/desert_boulders_se.png",
+      "feet": [
+        40.5,
+        53.2
+      ],
+      "source": "_comfyui_generated_assets/_props/desert_boulders_seed4002_fix.png"
+    }
+  },
+  "desert_cactus": {
+    "front": {
+      "path": "res://resources/sprites/desert_cactus_se.png",
+      "feet": [
+        20.0,
+        87.5
+      ],
+      "source": "_comfyui_generated_assets/_props/desert_cactus_seed4004_fix.png"
+    }
+  },
+  "desert_cactus_young": {
+    "front": {
+      "path": "res://resources/sprites/desert_cactus_young_se.png",
+      "feet": [
+        14.0,
+        55.2
+      ],
+      "source": "_comfyui_generated_assets/_props/_desert_small/desert_cactus_young_n9401.png"
+    }
+  },
+  "desert_palm": {
+    "front": {
+      "path": "res://resources/sprites/desert_palm_se.png",
+      "feet": [
+        44.0,
+        123.5
+      ],
+      "source": "_comfyui_generated_assets/_props/desert_palm_seed4001_fix.png"
+    }
+  },
+  "desert_rock": {
+    "front": {
+      "path": "res://resources/sprites/desert_rock_se.png",
+      "feet": [
+        15.5,
+        61.0
+      ],
+      "source": "_comfyui_generated_assets/_props/desert_rock_seed4004.png"
+    }
+  },
+  "desert_rock_small": {
+    "front": {
+      "path": "res://resources/sprites/desert_rock_small_se.png",
+      "feet": [
+        13.0,
+        38.0
+      ],
+      "source": "_comfyui_generated_assets/_props/_desert_small/desert_rock_small_n9402.png"
+    }
+  },
+  "desert_scrub": {
+    "front": {
+      "path": "res://resources/sprites/desert_scrub_se.png",
+      "feet": [
+        19.0,
+        36.2
+      ],
+      "source": "_comfyui_generated_assets/_props/desert_scrub_seed4001.png"
+    }
+  },
+  "desert_spire": {
+    "front": {
+      "path": "res://resources/sprites/desert_spire_se.png",
+      "feet": [
+        23.5,
+        114.0
+      ],
+      "source": "_comfyui_generated_assets/_props/desert_spire_seed4004.png"
+    }
+  },
+  "forest_birch": {
+    "front": {
+      "path": "res://resources/sprites/forest_birch_se.png",
+      "feet": [
+        25.5,
+        125.5
+      ],
+      "source": "_comfyui_generated_assets/_props/forest_birch_seed4003.png"
+    }
+  },
+  "forest_birch_sapling": {
+    "front": {
+      "path": "res://resources/sprites/forest_birch_sapling_se.png",
+      "feet": [
+        8.5,
+        40.0
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_birch_sapling_seed4003_n9201.png"
+    }
+  },
+  "forest_birch_young": {
+    "front": {
+      "path": "res://resources/sprites/forest_birch_young_se.png",
+      "feet": [
+        18.0,
+        74.2
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_birch_young_seed4003_n9202.png"
+    }
+  },
+  "forest_bush": {
+    "front": {
+      "path": "res://resources/sprites/forest_bush_se.png",
+      "feet": [
+        20.0,
+        43.8
+      ],
+      "source": "_comfyui_generated_assets/_props/forest_bush_seed4004.png"
+    }
+  },
+  "forest_deadwood": {
+    "front": {
+      "path": "res://resources/sprites/forest_deadwood_se.png",
+      "feet": [
+        56.5,
+        118.0
+      ],
+      "source": "_comfyui_generated_assets/_props/forest_deadwood_seed4001.png"
+    }
+  },
+  "forest_deadwood_sapling": {
+    "front": {
+      "path": "res://resources/sprites/forest_deadwood_sapling_se.png",
+      "feet": [
+        12.5,
+        40.0
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_deadwood_sapling_seed4001_n9301.png"
+    }
+  },
+  "forest_deadwood_young": {
+    "front": {
+      "path": "res://resources/sprites/forest_deadwood_young_se.png",
+      "feet": [
+        35.5,
+        74.2
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_deadwood_young_seed4001_n9302.png"
+    }
+  },
+  "forest_hawthorn": {
+    "front": {
+      "path": "res://resources/sprites/forest_hawthorn_se.png",
+      "feet": [
+        59.0,
+        91.2
+      ],
+      "source": "_comfyui_generated_assets/_props/forest_hawthorn_seed4002_fix.png"
+    }
+  },
+  "forest_hawthorn_sapling": {
+    "front": {
+      "path": "res://resources/sprites/forest_hawthorn_sapling_se.png",
+      "feet": [
+        19.5,
+        40.0
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_hawthorn_sapling_seed4002_n9302.png"
+    }
+  },
+  "forest_hawthorn_young": {
+    "front": {
+      "path": "res://resources/sprites/forest_hawthorn_young_se.png",
+      "feet": [
+        41.0,
+        74.2
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_hawthorn_young_seed4002_n9201.png"
+    }
+  },
+  "forest_maple": {
+    "front": {
+      "path": "res://resources/sprites/forest_maple_se.png",
+      "feet": [
+        77.5,
+        119.8
+      ],
+      "source": "_comfyui_generated_assets/_props/forest_maple_seed4003.png"
+    }
+  },
+  "forest_maple_sapling": {
+    "front": {
+      "path": "res://resources/sprites/forest_maple_sapling_se.png",
+      "feet": [
+        14.5,
+        40.0
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_maple_sapling_seed4003_n9301.png"
+    }
+  },
+  "forest_maple_young": {
+    "front": {
+      "path": "res://resources/sprites/forest_maple_young_se.png",
+      "feet": [
+        32.5,
+        74.2
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_maple_young_seed4003_n9202.png"
+    }
+  },
+  "forest_oak": {
+    "front": {
+      "path": "res://resources/sprites/forest_oak_se.png",
+      "feet": [
+        34.0,
+        123.5
+      ],
+      "source": "_comfyui_generated_assets/_props/forest_oak_seed4004_fix.png"
+    }
+  },
+  "forest_oak_sapling": {
+    "front": {
+      "path": "res://resources/sprites/forest_oak_sapling_se.png",
+      "feet": [
+        11.5,
+        40.0
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_oak_sapling_seed4004_n9201.png"
+    }
+  },
+  "forest_oak_young": {
+    "front": {
+      "path": "res://resources/sprites/forest_oak_young_se.png",
+      "feet": [
+        24.5,
+        74.2
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_oak_young_seed4004_n9201.png"
+    }
+  },
+  "forest_pine": {
+    "front": {
+      "path": "res://resources/sprites/forest_pine_se.png",
+      "feet": [
+        30.0,
+        133.0
+      ],
+      "source": "_comfyui_generated_assets/_props/forest_pine_seed4004.png"
+    }
+  },
+  "forest_pine_sapling": {
+    "front": {
+      "path": "res://resources/sprites/forest_pine_sapling_se.png",
+      "feet": [
+        8.5,
+        40.0
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_pine_sapling_seed4004_n9301.png"
+    }
+  },
+  "forest_pine_young": {
+    "front": {
+      "path": "res://resources/sprites/forest_pine_young_se.png",
+      "feet": [
+        16.5,
+        74.2
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_pine_young_seed4004_n9201.png"
+    }
+  },
+  "forest_willow": {
+    "front": {
+      "path": "res://resources/sprites/forest_willow_se.png",
+      "feet": [
+        59.5,
+        121.8
+      ],
+      "source": "_comfyui_generated_assets/_props/forest_willow_seed4002.png"
+    }
+  },
+  "forest_willow_sapling": {
+    "front": {
+      "path": "res://resources/sprites/forest_willow_sapling_se.png",
+      "feet": [
+        13.0,
+        40.0
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_willow_sapling_seed4002_n9301.png"
+    }
+  },
+  "forest_willow_young": {
+    "front": {
+      "path": "res://resources/sprites/forest_willow_young_se.png",
+      "feet": [
+        36.5,
+        74.2
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_willow_young_seed4002_n9301.png"
+    }
+  },
+  "forest_yew": {
+    "front": {
+      "path": "res://resources/sprites/forest_yew_se.png",
+      "feet": [
+        47.5,
+        129.2
+      ],
+      "source": "_comfyui_generated_assets/_props/forest_yew_seed4004_fix.png"
+    }
+  },
+  "forest_yew_sapling": {
+    "front": {
+      "path": "res://resources/sprites/forest_yew_sapling_se.png",
+      "feet": [
+        15.0,
+        40.0
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_yew_sapling_seed4004_n9301.png"
+    }
+  },
+  "forest_yew_young": {
+    "front": {
+      "path": "res://resources/sprites/forest_yew_young_se.png",
+      "feet": [
+        26.5,
+        74.2
+      ],
+      "source": "_comfyui_generated_assets/_props/_stages/forest_yew_young_seed4004_n9201.png"
+    }
+  },
+  "hollow_sovereign": {
+    "front": {
+      "path": "res://resources/sprites/hollow_sovereign_se.png",
+      "feet": [
+        35.0,
+        87.5
+      ],
+      "source": "_comfyui_generated_assets/hollow_sovereign_se_seed1002.png",
+      "walk": {
+        "path": "res://resources/sprites/hollow_sovereign_se_walk.png",
+        "feet": [
+          40.1,
+          90.3
+        ],
+        "frames": 66,
+        "source": "_comfyui_generated_assets/_walk_march/hollow_sovereign_se_s1002_join_10002_14002"
+      },
+      "attack": {
+        "path": "res://resources/sprites/hollow_sovereign_se_attack.png",
+        "feet": [
+          35.8,
+          87.5
+        ],
+        "frames": 27,
+        "source": "_comfyui_generated_assets/_attack_monsters/hollow_sovereign_se_s1002_n1002_attack",
+        "span": [
+          4,
+          30
+        ]
+      }
+    },
+    "back": {
+      "path": "res://resources/sprites/hollow_sovereign_ne.png",
+      "feet": [
+        35.0,
+        87.5
+      ],
+      "source": "_comfyui_generated_assets/hollow_sovereign_ne_seed1002.png",
+      "walk": {
+        "path": "res://resources/sprites/hollow_sovereign_ne_walk.png",
+        "feet": [
+          36.1,
+          88.0
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_walk_overnight/hollow_sovereign_ne_s1002_n2002"
+      },
+      "attack": {
+        "path": "res://resources/sprites/hollow_sovereign_ne_attack.png",
+        "feet": [
+          36.7,
+          97.3
+        ],
+        "frames": 25,
+        "source": "_comfyui_generated_assets/_attack_monsters/hollow_sovereign_ne_s1002_n1002_attack",
+        "span": [
+          5,
+          29
+        ]
+      }
+    }
+  },
+  "kid_ashmaw": {
+    "front": {
+      "path": "res://resources/sprites/kid_ashmaw_se.png",
+      "feet": [
+        34.5,
+        80.0
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_ashmaw_se_seed4002.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_ashmaw_se_walk.png",
+        "feet": [
+          38.9,
+          83.0
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_ashmaw_se_s4002_n4002_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_ashmaw_se_attack.png",
+        "feet": [
+          48.2,
+          90.2
+        ],
+        "frames": 20,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_ashmaw_se_s4002_n4002_attack",
+        "span": [
+          4,
+          23
+        ]
+      }
+    },
+    "back": {
+      "path": "res://resources/sprites/kid_ashmaw_ne.png",
+      "feet": [
+        29.5,
+        80.0
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_ashmaw_ne_seed4002.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_ashmaw_ne_walk.png",
+        "feet": [
+          41.4,
+          82.4
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_ashmaw_ne_s4002_n4002_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_ashmaw_ne_attack.png",
+        "feet": [
+          49.4,
+          90.4
+        ],
+        "frames": 20,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_ashmaw_ne_s4002_n4002_attack",
+        "span": [
+          4,
+          23
+        ]
+      }
+    }
+  },
+  "kid_barbed_slinger": {
+    "front": {
+      "path": "res://resources/sprites/kid_barbed_slinger_se.png",
+      "feet": [
+        25.5,
+        42.0
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_barbed_slinger_se_seed4003.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_barbed_slinger_se_walk.png",
+        "feet": [
+          28.8,
+          42.1
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_barbed_slinger_se_s4003_n4003_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_barbed_slinger_se_attack.png",
+        "feet": [
+          29.1,
+          42.9
+        ],
+        "frames": 25,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_barbed_slinger_se_s4003_n4003_attack",
+        "span": [
+          1,
+          25
+        ]
+      }
+    },
+    "back": {
+      "path": "res://resources/sprites/kid_barbed_slinger_ne.png",
+      "feet": [
+        18.0,
+        42.0
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_barbed_slinger_ne_seed4003.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_barbed_slinger_ne_walk.png",
+        "feet": [
+          21.0,
+          42.1
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_barbed_slinger_ne_s4003_n4003_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_barbed_slinger_ne_attack.png",
+        "feet": [
+          26.2,
+          55.8
+        ],
+        "frames": 24,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_barbed_slinger_ne_s4003_n4003_attack",
+        "span": [
+          1,
+          24
+        ]
+      }
+    }
+  },
+  "kid_bilewretch": {
+    "front": {
+      "path": "res://resources/sprites/kid_bilewretch_se.png",
+      "feet": [
+        19.0,
+        43.8
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_bilewretch_se_seed4003.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_bilewretch_se_walk.png",
+        "feet": [
+          20.8,
+          43.9
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_bilewretch_se_s4003_n4003_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_bilewretch_se_attack.png",
+        "feet": [
+          23.9,
+          50.7
+        ],
+        "frames": 28,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_bilewretch_se_s4003_n4003_attack",
+        "span": [
+          1,
+          28
+        ]
+      }
+    },
+    "back": {
+      "path": "res://resources/sprites/kid_bilewretch_ne.png",
+      "feet": [
+        16.0,
+        43.8
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_bilewretch_ne_seed4003.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_bilewretch_ne_walk.png",
+        "feet": [
+          20.2,
+          43.9
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_bilewretch_ne_s4003_n4003_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_bilewretch_ne_attack.png",
+        "feet": [
+          22.6,
+          49.3
+        ],
+        "frames": 19,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_bilewretch_ne_s4003_n4003_attack",
+        "span": [
+          0,
+          18
+        ]
+      }
+    }
+  },
+  "kid_fen_warlock": {
+    "front": {
+      "path": "res://resources/sprites/kid_fen_warlock_se.png",
+      "feet": [
+        13.5,
+        47.5
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_fen_warlock_se_seed4003.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_fen_warlock_se_walk.png",
+        "feet": [
+          17.0,
+          48.3
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_fen_warlock_se_s4003_n4003_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_fen_warlock_se_attack.png",
+        "feet": [
+          41.5,
+          47.5
+        ],
+        "frames": 21,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_fen_warlock_se_s4003_n4003_attack",
+        "span": [
+          2,
+          22
+        ]
+      }
+    },
+    "back": {
+      "path": "res://resources/sprites/kid_fen_warlock_ne.png",
+      "feet": [
+        14.0,
+        47.5
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_fen_warlock_ne_seed4003.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_fen_warlock_ne_walk.png",
+        "feet": [
+          17.3,
+          47.5
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_fen_warlock_ne_s4003_n4003_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_fen_warlock_ne_attack.png",
+        "feet": [
+          28.9,
+          47.5
+        ],
+        "frames": 22,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_fen_warlock_ne_s4003_n4003_attack",
+        "span": [
+          1,
+          22
+        ]
+      }
+    }
+  },
+  "kid_gravehound": {
+    "front": {
+      "path": "res://resources/sprites/kid_gravehound_se.png",
+      "feet": [
+        24.5,
+        38.0
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_gravehound_se_seed4004.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_gravehound_se_walk.png",
+        "feet": [
+          24.5,
+          38.2
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_gravehound_se_s4004_n4004_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_gravehound_se_attack.png",
+        "feet": [
+          24.9,
+          38.0
+        ],
+        "frames": 19,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_gravehound_se_s4004_n4004_attack",
+        "span": [
+          3,
+          21
+        ]
+      }
+    },
+    "back": {
+      "path": "res://resources/sprites/kid_gravehound_ne.png",
+      "feet": [
+        9.5,
+        38.0
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_gravehound_ne_seed4004.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_gravehound_ne_walk.png",
+        "feet": [
+          9.9,
+          38.9
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_gravehound_ne_s4004_n4004_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_gravehound_ne_attack.png",
+        "feet": [
+          9.9,
+          38.0
+        ],
+        "frames": 22,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_gravehound_ne_s4004_n4004_attack",
+        "span": [
+          2,
+          23
+        ]
+      }
+    }
+  },
+  "kid_husk_shambler": {
+    "front": {
+      "path": "res://resources/sprites/kid_husk_shambler_se.png",
+      "feet": [
+        19.5,
+        43.8
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_husk_shambler_se_seed4004.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_husk_shambler_se_walk.png",
+        "feet": [
+          23.4,
+          44.7
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_husk_shambler_se_s4004_n4004_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_husk_shambler_se_attack.png",
+        "feet": [
+          20.8,
+          45.1
+        ],
+        "frames": 23,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_husk_shambler_se_s4004_n4004_attack",
+        "span": [
+          1,
+          23
+        ]
+      }
+    },
+    "back": {
+      "path": "res://resources/sprites/kid_husk_shambler_ne.png",
+      "feet": [
+        16.0,
+        43.8
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_husk_shambler_ne_seed4004.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_husk_shambler_ne_walk.png",
+        "feet": [
+          19.1,
+          44.9
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_husk_shambler_ne_s4004_n4004_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_husk_shambler_ne_attack.png",
+        "feet": [
+          18.0,
+          51.7
+        ],
+        "frames": 23,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_husk_shambler_ne_s4004_n4004_attack",
+        "span": [
+          1,
+          23
+        ]
+      }
+    }
+  },
+  "kid_pale_chanter": {
+    "front": {
+      "path": "res://resources/sprites/kid_pale_chanter_se.png",
+      "feet": [
+        20.5,
+        49.5
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_pale_chanter_se_seed4004.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_pale_chanter_se_walk.png",
+        "feet": [
+          21.2,
+          49.9
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_pale_chanter_se_s4004_n4004_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_pale_chanter_se_attack.png",
+        "feet": [
+          34.3,
+          50.9
+        ],
+        "frames": 17,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_pale_chanter_se_s4004_n4004_attack",
+        "span": [
+          3,
+          19
+        ]
+      }
+    },
+    "back": {
+      "path": "res://resources/sprites/kid_pale_chanter_ne.png",
+      "feet": [
+        19.0,
+        49.5
+      ],
+      "source": "_comfyui_generated_assets/_kid_anim2/stills/kid_pale_chanter_ne_seed4004.png",
+      "walk": {
+        "path": "res://resources/sprites/kid_pale_chanter_ne_walk.png",
+        "feet": [
+          20.6,
+          49.4
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_pale_chanter_ne_s4004_n4004_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/kid_pale_chanter_ne_attack.png",
+        "feet": [
+          21.3,
+          50.1
+        ],
+        "frames": 18,
+        "source": "_comfyui_generated_assets/_kid_anim2/kid_pale_chanter_ne_s4004_n4004_attack",
+        "span": [
+          1,
+          18
+        ]
+      }
+    }
+  },
+  "mountain_boulder": {
+    "front": {
+      "path": "res://resources/sprites/mountain_boulder_se.png",
+      "feet": [
+        19.5,
+        53.2
+      ],
+      "source": "_comfyui_generated_assets/_props/mountain_boulder_seed4004.png"
+    }
+  },
+  "mountain_crag": {
+    "front": {
+      "path": "res://resources/sprites/mountain_crag_se.png",
+      "feet": [
+        38.5,
+        106.5
+      ],
+      "source": "_comfyui_generated_assets/_props/mountain_crag_seed4001.png"
+    }
+  },
+  "mountain_pine": {
+    "front": {
+      "path": "res://resources/sprites/mountain_pine_se.png",
+      "feet": [
+        29.0,
+        104.5
+      ],
+      "source": "_comfyui_generated_assets/_props/mountain_pine_seed4004_fix.png"
+    }
+  },
+  "portrait_squire": {
+    "front": {
+      "path": "res://resources/sprites/portrait_squire_se.png",
+      "feet": [
+        96.5,
+        266.0
+      ],
+      "source": "_comfyui_generated_assets/_squire/matte/squire_se_seed4002.png"
+    }
+  },
+  "shot_fire": {
+    "front": {
+      "path": "res://resources/sprites/shot_fire_se.png",
+      "feet": [
+        36.0,
+        11.2
+      ],
+      "source": "_comfyui_generated_assets/_shots/shot_fire_seed4001.png"
+    }
+  },
+  "shot_frost": {
+    "front": {
+      "path": "res://resources/sprites/shot_frost_se.png",
+      "feet": [
+        9.5,
+        10.2
+      ],
+      "source": "_comfyui_generated_assets/_shots/matte/shot_frost_seed4002.png"
+    }
+  },
+  "shot_poison": {
+    "front": {
+      "path": "res://resources/sprites/shot_poison_se.png",
+      "feet": [
+        15.5,
+        11.2
+      ],
+      "source": "_comfyui_generated_assets/_shots/shot_poison_seed4005.png"
+    }
+  },
+  "shot_stone": {
+    "front": {
+      "path": "res://resources/sprites/shot_stone_se.png",
+      "feet": [
+        16.0,
+        10.2
+      ],
+      "source": "_comfyui_generated_assets/_shots/matte/shot_stone_seed4002.png"
+    }
+  },
+  "squire": {
+    "front": {
+      "path": "res://resources/sprites/squire_se.png",
+      "feet": [
+        20.0,
+        55.2
+      ],
+      "source": "_comfyui_generated_assets/_squire/matte/squire_se_seed4002.png",
+      "walk": {
+        "path": "res://resources/sprites/squire_se_walk.png",
+        "feet": [
+          21.8,
+          55.9
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_squire_anim/squire_se_s4002_n4002_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/squire_se_attack.png",
+        "feet": [
+          30.5,
+          55.1
+        ],
+        "frames": 25,
+        "source": "_comfyui_generated_assets/_squire_anim/squire_se_s4002_n4002_attack",
+        "span": [
+          2,
+          26
+        ]
+      }
+    },
+    "back": {
+      "path": "res://resources/sprites/squire_ne.png",
+      "feet": [
+        17.0,
+        55.2
+      ],
+      "source": "_comfyui_generated_assets/_squire/matte/squire_ne_seed4002.png",
+      "walk": {
+        "path": "res://resources/sprites/squire_ne_walk.png",
+        "feet": [
+          19.1,
+          56.2
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_squire_anim/squire_ne_s4002_n4002_walk"
+      },
+      "attack": {
+        "path": "res://resources/sprites/squire_ne_attack.png",
+        "feet": [
+          26.4,
+          58.8
+        ],
+        "frames": 27,
+        "source": "_comfyui_generated_assets/_squire_anim/squire_ne_s4002_n4002_attack",
+        "span": [
+          1,
+          27
+        ]
+      }
+    }
+  },
+  "town_portal": {
+    "front": {
+      "path": "res://resources/sprites/town_portal_se.png",
+      "feet": [
+        35.5,
+        83.8
+      ],
+      "source": "_comfyui_generated_assets/_props/town_portal_seed4001.png"
+    }
+  },
+  "town_stash": {
+    "front": {
+      "path": "res://resources/sprites/town_stash_se.png",
+      "feet": [
+        18.5,
+        32.5
+      ],
+      "source": "_comfyui_generated_assets/_props/town_stash_seed4001.png"
+    }
+  },
+  "town_trader": {
+    "front": {
+      "path": "res://resources/sprites/town_trader_se.png",
+      "feet": [
+        15.5,
+        68.5
+      ],
+      "source": "_comfyui_generated_assets/_props/town_trader_seed4004.png"
+    }
+  }
+}

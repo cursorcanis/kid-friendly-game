@@ -1,0 +1,45 @@
+# Machine- and account-local Claude Code preferences (model, permission mode,
+# allowlist). Not part of the template.
+.claude/settings.local.json
+
+# Godot 4 — import cache and generated metadata. Never commit; it is rebuilt
+# on open and churns constantly.
+.godot/
+
+# Godot export output. Presets can carry keystore paths and passwords.
+export_presets.cfg
+build/
+exports/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editor workspace settings. Machine-local, and VS Code rewrites them
+# constantly; they are not project facts.
+.vscode/
+
+# Timestamped backups of the gitignored local settings file.
+.claude/settings.local.json.bak-*
+
+# Walk-loop frames: large and regenerable from tools/comfy_walk.py (game-size GIFs and manifests are tracked)
+_comfyui_generated_assets/_walk_pilot/frames_*/
+_comfyui_generated_assets/_walk_overnight/*/
+_comfyui_generated_assets/_walk_repair/*/
+_comfyui_generated_assets/_walk_beasts_*/*/
+_comfyui_generated_assets/_walk_march/*/
+_comfyui_generated_assets/_attack_sweep/*/
+_comfyui_generated_assets/_attack_*/*/
+_comfyui_generated_assets/_mireling_clean/*/
+# Source-size review GIFs (3 MB each, 140 MB in all) are made from those frames by tools/walk_gifs.py
+_comfyui_generated_assets/_walk_*/*_big.gif
+__pycache__/
+_comfyui_generated_assets/_walk_*/walk_gallery_*.gif
+# Ground and music review scratch (previews, earlier passes)
+_comfyui_generated_assets/_ground/_*
+_comfyui_generated_assets/_music/*
+!_comfyui_generated_assets/_music/manifest.json
+_comfyui_generated_assets/_iron_warden/*/
+_comfyui_generated_assets/_props/_*
+_comfyui_generated_assets/_save_backups/

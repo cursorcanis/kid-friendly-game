@@ -1,0 +1,207 @@
+; Monster types. ARPG_SPEC.md sections 3, 4.6 and 4.7.
+;
+; All names invented for this project (section 1).
+;
+; Enum mapping for hand editing:
+;   archetype:   0 MELEE_SWARM  1 RANGED  2 CASTER  3 CHARGER  4 SUPPORT
+;   damage_type: 0 PHYSICAL  1 FIRE  2 COLD  3 LIGHTNING  4 POISON
+;
+; Statlines are the values at area level 1; Monster.from_def() scales them.
+; Bosses carry is_boss and are placed by the generator every fourth floor, never
+; rolled into an ordinary pack.
+[gd_resource type="Resource" script_class="MonsterTable" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/sim/monster_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://scripts/sim/monster_table.gd" id="2_table"]
+
+[sub_resource type="Resource" id="shambler"]
+script = ExtResource("1_def")
+id = &"husk_shambler"
+display_name = "Club Goblin"
+archetype = 0
+base_life = 34
+base_armor = 12
+crit_chance = 0.03
+speed = 2.6
+damage_min = 3
+damage_max = 7
+damage_type = 0
+attack_cooldown_ticks = 48
+attack_range = 1.4
+aggro_radius = 7.0
+leash_radius = 14.0
+min_area_level = 1
+spawn_weight = 130
+
+[sub_resource type="Resource" id="bilewretch"]
+script = ExtResource("1_def")
+id = &"bilewretch"
+display_name = "Grumpy Toad"
+archetype = 0
+base_life = 28
+base_armor = 8
+crit_chance = 0.03
+speed = 2.9
+damage_min = 2
+damage_max = 5
+damage_type = 4
+attack_cooldown_ticks = 44
+attack_range = 1.4
+aggro_radius = 7.5
+leash_radius = 14.0
+min_area_level = 2
+spawn_weight = 90
+
+[sub_resource type="Resource" id="slinger"]
+script = ExtResource("1_def")
+id = &"barbed_slinger"
+display_name = "Slingshot Monkey"
+archetype = 1
+base_life = 24
+base_armor = 6
+crit_chance = 0.05
+speed = 2.8
+damage_min = 4
+damage_max = 8
+damage_type = 0
+attack_cooldown_ticks = 70
+attack_range = 6.0
+aggro_radius = 8.0
+leash_radius = 15.0
+preferred_range = 5.0
+flee_below_life = 0.25
+min_area_level = 2
+spawn_weight = 80
+
+[sub_resource type="Resource" id="mireling"]
+script = ExtResource("1_def")
+id = &"mireling"
+display_name = "Mud Goblin"
+archetype = 0
+base_life = 14
+base_armor = 3
+crit_chance = 0.02
+speed = 3.2
+damage_min = 2
+damage_max = 4
+damage_type = 0
+attack_cooldown_ticks = 40
+attack_range = 1.3
+aggro_radius = 8.0
+leash_radius = 20.0
+min_area_level = 99
+spawn_weight = 0
+
+[sub_resource type="Resource" id="warlock"]
+script = ExtResource("1_def")
+id = &"fen_warlock"
+display_name = "Frost Imp"
+archetype = 2
+base_life = 30
+base_armor = 5
+crit_chance = 0.04
+speed = 2.5
+damage_min = 5
+damage_max = 9
+damage_type = 2
+attack_cooldown_ticks = 90
+attack_range = 6.5
+aggro_radius = 8.5
+leash_radius = 16.0
+preferred_range = 5.5
+flee_below_life = 0.2
+summon_id = &"mireling"
+summon_count = 2
+summon_cooldown_ticks = 360
+min_area_level = 7
+spawn_weight = 55
+
+[sub_resource type="Resource" id="gravehound"]
+script = ExtResource("1_def")
+id = &"gravehound"
+display_name = "Wild Boar"
+archetype = 3
+base_life = 30
+base_armor = 9
+crit_chance = 0.06
+speed = 3.0
+damage_min = 5
+damage_max = 11
+damage_type = 0
+attack_cooldown_ticks = 54
+attack_range = 1.4
+aggro_radius = 9.0
+leash_radius = 17.0
+charge_speed_multiplier = 2.6
+charge_ticks = 42
+charge_cooldown_ticks = 220
+min_area_level = 5
+spawn_weight = 70
+
+[sub_resource type="Resource" id="chanter"]
+script = ExtResource("1_def")
+id = &"pale_chanter"
+display_name = "Storm Sprite"
+archetype = 4
+base_life = 26
+base_armor = 7
+crit_chance = 0.02
+speed = 2.4
+damage_min = 2
+damage_max = 4
+damage_type = 3
+attack_cooldown_ticks = 80
+attack_range = 5.0
+aggro_radius = 8.0
+leash_radius = 15.0
+preferred_range = 4.5
+flee_below_life = 0.35
+buff_radius = 5.5
+buff_damage_percent = 30.0
+buff_refresh_ticks = 90
+min_area_level = 9
+spawn_weight = 45
+
+[sub_resource type="Resource" id="sovereign"]
+script = ExtResource("1_def")
+id = &"hollow_sovereign"
+display_name = "The Iron Knight"
+archetype = 0
+base_life = 60
+base_armor = 20
+crit_chance = 0.08
+speed = 2.7
+damage_min = 7
+damage_max = 13
+damage_type = 0
+attack_cooldown_ticks = 52
+attack_range = 1.8
+aggro_radius = 11.0
+leash_radius = 40.0
+is_boss = true
+min_area_level = 1
+spawn_weight = 0
+
+[sub_resource type="Resource" id="ashmaw"]
+script = ExtResource("1_def")
+id = &"ashmaw"
+display_name = "The Grumpy Bear"
+archetype = 0
+base_life = 66
+base_armor = 16
+crit_chance = 0.06
+speed = 2.9
+damage_min = 6
+damage_max = 12
+damage_type = 1
+attack_cooldown_ticks = 48
+attack_range = 1.8
+aggro_radius = 11.0
+leash_radius = 40.0
+is_boss = true
+min_area_level = 1
+spawn_weight = 0
+
+[resource]
+script = ExtResource("2_table")
+monsters = Array[MonsterDef]([SubResource("shambler"), SubResource("bilewretch"), SubResource("slinger"), SubResource("mireling"), SubResource("warlock"), SubResource("gravehound"), SubResource("chanter"), SubResource("sovereign"), SubResource("ashmaw")])

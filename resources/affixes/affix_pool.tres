@@ -1,0 +1,708 @@
+; The rollable affix pool. ARPG_SPEC.md sections 3 and 4.5.
+;
+; Enum fields are raw integers here, which is what Godot writes. The mapping,
+; for anyone editing this by hand:
+;
+;   kind:  0 PREFIX  1 SUFFIX
+;   allowed_categories: 0 ARMOUR  1 JEWELLERY  2 WEAPON  3 SHIELD  (empty = any)
+;   stat:  0 MIGHT   1 AGILITY  2 FOCUS   3 VIGOR   4 MAX_LIFE  5 ARMOR
+;          6 RES_PHYS  7 RES_FIRE  8 RES_COLD  9 RES_LIGHTNING  10 RES_POISON
+;          11 FLAT_PHYS  12 FLAT_FIRE  13 FLAT_COLD  14 FLAT_LIGHTNING
+;          15 FLAT_POISON  16 DAMAGE_PERCENT  17 CRIT_CHANCE  18 CRIT_MULT
+;          19 MOVE_SPEED  20 ATTACK_SPEED
+;
+; A wrong number here is silent: the affix loads and modifies the wrong stat.
+; Every affix therefore declares a `family`, every member of a family must
+; agree on `stat` and `kind`, and test_loot.gd enforces that — which is what
+; turns a typo into a failing test instead of a mystery item.
+;
+; Array order is the selection order LootGen sees, so it is part of the seed
+; contract. Append; do not reorder.
+[gd_resource type="Resource" script_class="AffixTable" load_steps=50 format=3]
+
+[ext_resource type="Script" path="res://scripts/sim/item/affix.gd" id="1_affix"]
+[ext_resource type="Script" path="res://scripts/sim/item/affix_table.gd" id="2_table"]
+
+[sub_resource type="Resource" id="armour_1"]
+script = ExtResource("1_affix")
+id = &"armour_1"
+family = &"armour"
+name_fragment = "Sturdy"
+kind = 0
+stat = 5
+tier = 1
+item_level_requirement = 1
+allowed_categories = Array[int]([0, 3])
+roll_min = 5.0
+roll_max = 11.0
+weight = 100
+
+[sub_resource type="Resource" id="armour_2"]
+script = ExtResource("1_affix")
+id = &"armour_2"
+family = &"armour"
+name_fragment = "Reinforced"
+kind = 0
+stat = 5
+tier = 2
+item_level_requirement = 7
+allowed_categories = Array[int]([0, 3])
+roll_min = 13.0
+roll_max = 25.0
+weight = 70
+
+[sub_resource type="Resource" id="armour_3"]
+script = ExtResource("1_affix")
+id = &"armour_3"
+family = &"armour"
+name_fragment = "Adamant"
+kind = 0
+stat = 5
+tier = 3
+item_level_requirement = 15
+allowed_categories = Array[int]([0, 3])
+roll_min = 28.0
+roll_max = 50.0
+weight = 40
+
+[sub_resource type="Resource" id="life_1"]
+script = ExtResource("1_affix")
+id = &"life_1"
+family = &"life"
+name_fragment = "Hale"
+kind = 0
+stat = 4
+tier = 1
+item_level_requirement = 1
+allowed_categories = Array[int]([])
+roll_min = 8.0
+roll_max = 16.0
+weight = 100
+
+[sub_resource type="Resource" id="life_2"]
+script = ExtResource("1_affix")
+id = &"life_2"
+family = &"life"
+name_fragment = "Robust"
+kind = 0
+stat = 4
+tier = 2
+item_level_requirement = 8
+allowed_categories = Array[int]([])
+roll_min = 19.0
+roll_max = 34.0
+weight = 70
+
+[sub_resource type="Resource" id="life_3"]
+script = ExtResource("1_affix")
+id = &"life_3"
+family = &"life"
+name_fragment = "Indomitable"
+kind = 0
+stat = 4
+tier = 3
+item_level_requirement = 16
+allowed_categories = Array[int]([])
+roll_min = 38.0
+roll_max = 66.0
+weight = 40
+
+[sub_resource type="Resource" id="phys_1"]
+script = ExtResource("1_affix")
+id = &"phys_1"
+family = &"flat_physical"
+name_fragment = "Jagged"
+kind = 0
+stat = 11
+tier = 1
+item_level_requirement = 1
+allowed_categories = Array[int]([2])
+roll_min = 2.0
+roll_max = 5.0
+weight = 100
+
+[sub_resource type="Resource" id="phys_2"]
+script = ExtResource("1_affix")
+id = &"phys_2"
+family = &"flat_physical"
+name_fragment = "Mighty"
+kind = 0
+stat = 11
+tier = 2
+item_level_requirement = 8
+allowed_categories = Array[int]([2])
+roll_min = 6.0
+roll_max = 11.0
+weight = 70
+
+[sub_resource type="Resource" id="phys_3"]
+script = ExtResource("1_affix")
+id = &"phys_3"
+family = &"flat_physical"
+name_fragment = "Super"
+kind = 0
+stat = 11
+tier = 3
+item_level_requirement = 17
+allowed_categories = Array[int]([2])
+roll_min = 12.0
+roll_max = 21.0
+weight = 40
+
+[sub_resource type="Resource" id="fire_1"]
+script = ExtResource("1_affix")
+id = &"fire_1"
+family = &"flat_fire"
+name_fragment = "Smouldering"
+kind = 0
+stat = 12
+tier = 1
+item_level_requirement = 2
+allowed_categories = Array[int]([2])
+roll_min = 3.0
+roll_max = 7.0
+weight = 80
+
+[sub_resource type="Resource" id="fire_2"]
+script = ExtResource("1_affix")
+id = &"fire_2"
+family = &"flat_fire"
+name_fragment = "Blazing"
+kind = 0
+stat = 12
+tier = 2
+item_level_requirement = 11
+allowed_categories = Array[int]([2])
+roll_min = 8.0
+roll_max = 16.0
+weight = 50
+
+[sub_resource type="Resource" id="cold_1"]
+script = ExtResource("1_affix")
+id = &"cold_1"
+family = &"flat_cold"
+name_fragment = "Chilled"
+kind = 0
+stat = 13
+tier = 1
+item_level_requirement = 2
+allowed_categories = Array[int]([2])
+roll_min = 3.0
+roll_max = 7.0
+weight = 80
+
+[sub_resource type="Resource" id="cold_2"]
+script = ExtResource("1_affix")
+id = &"cold_2"
+family = &"flat_cold"
+name_fragment = "Frigid"
+kind = 0
+stat = 13
+tier = 2
+item_level_requirement = 11
+allowed_categories = Array[int]([2])
+roll_min = 8.0
+roll_max = 16.0
+weight = 50
+
+[sub_resource type="Resource" id="lightning_1"]
+script = ExtResource("1_affix")
+id = &"lightning_1"
+family = &"flat_lightning"
+name_fragment = "Charged"
+kind = 0
+stat = 14
+tier = 1
+item_level_requirement = 2
+allowed_categories = Array[int]([2])
+roll_min = 1.0
+roll_max = 10.0
+weight = 80
+
+[sub_resource type="Resource" id="lightning_2"]
+script = ExtResource("1_affix")
+id = &"lightning_2"
+family = &"flat_lightning"
+name_fragment = "Thunderous"
+kind = 0
+stat = 14
+tier = 2
+item_level_requirement = 11
+allowed_categories = Array[int]([2])
+roll_min = 3.0
+roll_max = 22.0
+weight = 50
+
+[sub_resource type="Resource" id="poison_1"]
+script = ExtResource("1_affix")
+id = &"poison_1"
+family = &"flat_poison"
+name_fragment = "Gooey"
+kind = 0
+stat = 15
+tier = 1
+item_level_requirement = 2
+allowed_categories = Array[int]([2])
+roll_min = 4.0
+roll_max = 8.0
+weight = 80
+
+[sub_resource type="Resource" id="poison_2"]
+script = ExtResource("1_affix")
+id = &"poison_2"
+family = &"flat_poison"
+name_fragment = "Sticky"
+kind = 0
+stat = 15
+tier = 2
+item_level_requirement = 11
+allowed_categories = Array[int]([2])
+roll_min = 9.0
+roll_max = 18.0
+weight = 50
+
+[sub_resource type="Resource" id="damage_1"]
+script = ExtResource("1_affix")
+id = &"damage_1"
+family = &"damage_percent"
+name_fragment = "Honed"
+kind = 0
+stat = 16
+tier = 1
+item_level_requirement = 4
+allowed_categories = Array[int]([2])
+roll_min = 8.0
+roll_max = 16.0
+weight = 60
+
+[sub_resource type="Resource" id="damage_2"]
+script = ExtResource("1_affix")
+id = &"damage_2"
+family = &"damage_percent"
+name_fragment = "Masterwork"
+kind = 0
+stat = 16
+tier = 2
+item_level_requirement = 13
+allowed_categories = Array[int]([2])
+roll_min = 18.0
+roll_max = 32.0
+weight = 35
+
+[sub_resource type="Resource" id="might_1"]
+script = ExtResource("1_affix")
+id = &"might_1"
+family = &"might"
+name_fragment = "of the Ox"
+kind = 1
+stat = 0
+tier = 1
+item_level_requirement = 1
+allowed_categories = Array[int]([])
+roll_min = 2.0
+roll_max = 5.0
+weight = 100
+
+[sub_resource type="Resource" id="might_2"]
+script = ExtResource("1_affix")
+id = &"might_2"
+family = &"might"
+name_fragment = "of the Bear"
+kind = 1
+stat = 0
+tier = 2
+item_level_requirement = 9
+allowed_categories = Array[int]([])
+roll_min = 6.0
+roll_max = 12.0
+weight = 60
+
+[sub_resource type="Resource" id="agility_1"]
+script = ExtResource("1_affix")
+id = &"agility_1"
+family = &"agility"
+name_fragment = "of the Cat"
+kind = 1
+stat = 1
+tier = 1
+item_level_requirement = 1
+allowed_categories = Array[int]([])
+roll_min = 2.0
+roll_max = 5.0
+weight = 100
+
+[sub_resource type="Resource" id="agility_2"]
+script = ExtResource("1_affix")
+id = &"agility_2"
+family = &"agility"
+name_fragment = "of the Falcon"
+kind = 1
+stat = 1
+tier = 2
+item_level_requirement = 9
+allowed_categories = Array[int]([])
+roll_min = 6.0
+roll_max = 12.0
+weight = 60
+
+[sub_resource type="Resource" id="focus_1"]
+script = ExtResource("1_affix")
+id = &"focus_1"
+family = &"focus"
+name_fragment = "of Insight"
+kind = 1
+stat = 2
+tier = 1
+item_level_requirement = 1
+allowed_categories = Array[int]([])
+roll_min = 2.0
+roll_max = 5.0
+weight = 100
+
+[sub_resource type="Resource" id="focus_2"]
+script = ExtResource("1_affix")
+id = &"focus_2"
+family = &"focus"
+name_fragment = "of Revelation"
+kind = 1
+stat = 2
+tier = 2
+item_level_requirement = 9
+allowed_categories = Array[int]([])
+roll_min = 6.0
+roll_max = 12.0
+weight = 60
+
+[sub_resource type="Resource" id="vigor_1"]
+script = ExtResource("1_affix")
+id = &"vigor_1"
+family = &"vigor"
+name_fragment = "of the Bulwark"
+kind = 1
+stat = 3
+tier = 1
+item_level_requirement = 1
+allowed_categories = Array[int]([])
+roll_min = 2.0
+roll_max = 5.0
+weight = 100
+
+[sub_resource type="Resource" id="vigor_2"]
+script = ExtResource("1_affix")
+id = &"vigor_2"
+family = &"vigor"
+name_fragment = "of the Mountain"
+kind = 1
+stat = 3
+tier = 2
+item_level_requirement = 9
+allowed_categories = Array[int]([])
+roll_min = 6.0
+roll_max = 12.0
+weight = 60
+
+[sub_resource type="Resource" id="res_phys_1"]
+script = ExtResource("1_affix")
+id = &"res_phys_1"
+family = &"res_physical"
+name_fragment = "of Warding"
+kind = 1
+stat = 6
+tier = 1
+item_level_requirement = 3
+allowed_categories = Array[int]([])
+roll_min = 3.0
+roll_max = 8.0
+weight = 60
+
+[sub_resource type="Resource" id="res_phys_2"]
+script = ExtResource("1_affix")
+id = &"res_phys_2"
+family = &"res_physical"
+name_fragment = "of the Aegis"
+kind = 1
+stat = 6
+tier = 2
+item_level_requirement = 12
+allowed_categories = Array[int]([])
+roll_min = 9.0
+roll_max = 16.0
+weight = 35
+
+[sub_resource type="Resource" id="res_fire_1"]
+script = ExtResource("1_affix")
+id = &"res_fire_1"
+family = &"res_fire"
+name_fragment = "of Embers"
+kind = 1
+stat = 7
+tier = 1
+item_level_requirement = 2
+allowed_categories = Array[int]([])
+roll_min = 6.0
+roll_max = 14.0
+weight = 80
+
+[sub_resource type="Resource" id="res_fire_2"]
+script = ExtResource("1_affix")
+id = &"res_fire_2"
+family = &"res_fire"
+name_fragment = "of Cinders"
+kind = 1
+stat = 7
+tier = 2
+item_level_requirement = 10
+allowed_categories = Array[int]([])
+roll_min = 15.0
+roll_max = 26.0
+weight = 50
+
+[sub_resource type="Resource" id="res_cold_1"]
+script = ExtResource("1_affix")
+id = &"res_cold_1"
+family = &"res_cold"
+name_fragment = "of Frost"
+kind = 1
+stat = 8
+tier = 1
+item_level_requirement = 2
+allowed_categories = Array[int]([])
+roll_min = 6.0
+roll_max = 14.0
+weight = 80
+
+[sub_resource type="Resource" id="res_cold_2"]
+script = ExtResource("1_affix")
+id = &"res_cold_2"
+family = &"res_cold"
+name_fragment = "of Rime"
+kind = 1
+stat = 8
+tier = 2
+item_level_requirement = 10
+allowed_categories = Array[int]([])
+roll_min = 15.0
+roll_max = 26.0
+weight = 50
+
+[sub_resource type="Resource" id="res_lightning_1"]
+script = ExtResource("1_affix")
+id = &"res_lightning_1"
+family = &"res_lightning"
+name_fragment = "of Sparks"
+kind = 1
+stat = 9
+tier = 1
+item_level_requirement = 2
+allowed_categories = Array[int]([])
+roll_min = 6.0
+roll_max = 14.0
+weight = 80
+
+[sub_resource type="Resource" id="res_lightning_2"]
+script = ExtResource("1_affix")
+id = &"res_lightning_2"
+family = &"res_lightning"
+name_fragment = "of Storms"
+kind = 1
+stat = 9
+tier = 2
+item_level_requirement = 10
+allowed_categories = Array[int]([])
+roll_min = 15.0
+roll_max = 26.0
+weight = 50
+
+[sub_resource type="Resource" id="res_poison_1"]
+script = ExtResource("1_affix")
+id = &"res_poison_1"
+family = &"res_poison"
+name_fragment = "of Antivenom"
+kind = 1
+stat = 10
+tier = 1
+item_level_requirement = 2
+allowed_categories = Array[int]([])
+roll_min = 6.0
+roll_max = 14.0
+weight = 80
+
+[sub_resource type="Resource" id="res_poison_2"]
+script = ExtResource("1_affix")
+id = &"res_poison_2"
+family = &"res_poison"
+name_fragment = "of the Serpent"
+kind = 1
+stat = 10
+tier = 2
+item_level_requirement = 10
+allowed_categories = Array[int]([])
+roll_min = 15.0
+roll_max = 26.0
+weight = 50
+
+[sub_resource type="Resource" id="crit_chance_1"]
+script = ExtResource("1_affix")
+id = &"crit_chance_1"
+family = &"crit_chance"
+name_fragment = "of Precision"
+kind = 1
+stat = 17
+tier = 1
+item_level_requirement = 4
+allowed_categories = Array[int]([1, 2])
+roll_min = 1.0
+roll_max = 3.0
+weight = 55
+
+[sub_resource type="Resource" id="crit_chance_2"]
+script = ExtResource("1_affix")
+id = &"crit_chance_2"
+family = &"crit_chance"
+name_fragment = "of Exactitude"
+kind = 1
+stat = 17
+tier = 2
+item_level_requirement = 14
+allowed_categories = Array[int]([1, 2])
+roll_min = 3.5
+roll_max = 6.5
+weight = 30
+
+[sub_resource type="Resource" id="crit_mult_1"]
+script = ExtResource("1_affix")
+id = &"crit_mult_1"
+family = &"crit_multiplier"
+name_fragment = "of Gusto"
+kind = 1
+stat = 18
+tier = 1
+item_level_requirement = 6
+allowed_categories = Array[int]([1, 2])
+roll_min = 8.0
+roll_max = 18.0
+weight = 45
+
+[sub_resource type="Resource" id="crit_mult_2"]
+script = ExtResource("1_affix")
+id = &"crit_mult_2"
+family = &"crit_multiplier"
+name_fragment = "of Bonking"
+kind = 1
+stat = 18
+tier = 2
+item_level_requirement = 15
+allowed_categories = Array[int]([1, 2])
+roll_min = 20.0
+roll_max = 36.0
+weight = 25
+
+[sub_resource type="Resource" id="move_speed_1"]
+script = ExtResource("1_affix")
+id = &"move_speed_1"
+family = &"move_speed"
+name_fragment = "of Haste"
+kind = 1
+stat = 19
+tier = 1
+item_level_requirement = 5
+allowed_categories = Array[int]([0])
+roll_min = 3.0
+roll_max = 8.0
+weight = 40
+
+[sub_resource type="Resource" id="attack_speed_1"]
+script = ExtResource("1_affix")
+id = &"attack_speed_1"
+family = &"attack_speed"
+name_fragment = "of Swiftness"
+kind = 1
+stat = 20
+tier = 1
+item_level_requirement = 5
+allowed_categories = Array[int]([1, 2])
+roll_min = 4.0
+roll_max = 9.0
+weight = 45
+
+[sub_resource type="Resource" id="attack_speed_2"]
+script = ExtResource("1_affix")
+id = &"attack_speed_2"
+family = &"attack_speed"
+name_fragment = "of Alacrity"
+kind = 1
+stat = 20
+tier = 2
+item_level_requirement = 14
+allowed_categories = Array[int]([1, 2])
+roll_min = 10.0
+roll_max = 17.0
+weight = 25
+
+[sub_resource type="Resource" id="legend_bulwark"]
+script = ExtResource("1_affix")
+id = &"legend_bulwark"
+family = &"legendary"
+name_fragment = "Old Guardian's Clasp"
+unique_name = "Old Guardian's Clasp"
+legendary_only = true
+kind = 0
+stat = 5
+tier = 4
+item_level_requirement = 6
+allowed_categories = Array[int]([0, 3])
+roll_min = 55.0
+roll_max = 95.0
+weight = 100
+
+[sub_resource type="Resource" id="legend_heart"]
+script = ExtResource("1_affix")
+id = &"legend_heart"
+family = &"legendary"
+name_fragment = "Thousandfold Heart"
+unique_name = "Thousandfold Heart"
+legendary_only = true
+kind = 0
+stat = 4
+tier = 4
+item_level_requirement = 6
+allowed_categories = Array[int]([])
+roll_min = 80.0
+roll_max = 130.0
+weight = 100
+
+[sub_resource type="Resource" id="legend_edge"]
+script = ExtResource("1_affix")
+id = &"legend_edge"
+family = &"legendary"
+name_fragment = "Champion's Edge"
+unique_name = "Champion's Edge"
+legendary_only = true
+kind = 0
+stat = 16
+tier = 4
+item_level_requirement = 6
+allowed_categories = Array[int]([2])
+roll_min = 45.0
+roll_max = 75.0
+weight = 100
+
+[sub_resource type="Resource" id="legend_eye"]
+script = ExtResource("1_affix")
+id = &"legend_eye"
+family = &"legendary"
+name_fragment = "The Unblinking Eye"
+unique_name = "The Unblinking Eye"
+legendary_only = true
+kind = 1
+stat = 18
+tier = 4
+item_level_requirement = 6
+allowed_categories = Array[int]([1, 2])
+roll_min = 55.0
+roll_max = 90.0
+weight = 100
+
+[resource]
+script = ExtResource("2_table")
+affixes = Array[Affix]([SubResource("armour_1"), SubResource("armour_2"), SubResource("armour_3"), SubResource("life_1"), SubResource("life_2"), SubResource("life_3"), SubResource("phys_1"), SubResource("phys_2"), SubResource("phys_3"), SubResource("fire_1"), SubResource("fire_2"), SubResource("cold_1"), SubResource("cold_2"), SubResource("lightning_1"), SubResource("lightning_2"), SubResource("poison_1"), SubResource("poison_2"), SubResource("damage_1"), SubResource("damage_2"), SubResource("might_1"), SubResource("might_2"), SubResource("agility_1"), SubResource("agility_2"), SubResource("focus_1"), SubResource("focus_2"), SubResource("vigor_1"), SubResource("vigor_2"), SubResource("res_phys_1"), SubResource("res_phys_2"), SubResource("res_fire_1"), SubResource("res_fire_2"), SubResource("res_cold_1"), SubResource("res_cold_2"), SubResource("res_lightning_1"), SubResource("res_lightning_2"), SubResource("res_poison_1"), SubResource("res_poison_2"), SubResource("crit_chance_1"), SubResource("crit_chance_2"), SubResource("crit_mult_1"), SubResource("crit_mult_2"), SubResource("move_speed_1"), SubResource("attack_speed_1"), SubResource("attack_speed_2"), SubResource("legend_bulwark"), SubResource("legend_heart"), SubResource("legend_edge"), SubResource("legend_eye")])

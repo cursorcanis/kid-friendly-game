@@ -1,0 +1,154 @@
+; Engine configuration file.
+; Hand-authored scaffold. See ARPG_SPEC.md sections 2, 3 and 6 for why these
+; particular settings are pinned.
+
+config_version=5
+
+[application]
+
+config/name="The Squire's Adventure"
+config/description="A kid-safe isometric adventure for one hero, the Squire."
+; The menu, not the game. It chooses a class and a seed, then changes scene to
+; main.tscn. Launching main.tscn directly still works and boots the way it
+; always did (see GameStart.take) -- `godot --path . scenes/main.tscn`, or
+; `--skip-menu`, which is what the profiling runs use.
+run/main_scene="res://scenes/main_menu.tscn"
+; The owner's icon pick, 2026-11-23 (tools/comfy_icon.py seed 5104).
+config/icon="res://resources/icon/game_icon.png"
+config/windows_native_icon="res://resources/icon/game_icon.ico"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[editor_plugins]
+
+; GUT is the test framework (ARPG_SPEC.md section 2). Godot AI Bridge is the
+; editor-side half of godot-mcp -- it opens a WebSocket on 6550 so the
+; godot-interactive and godot-live-edit skills can drive a running editor.
+; Neither ships in the shipped game; both are dev tooling.
+enabled=PackedStringArray("res://addons/godot_ai_bridge/plugin.cfg", "res://addons/gut/plugin.cfg")
+
+[debug]
+
+; ARPG_SPEC.md section 6: GDScript has no compile gate, so type discipline is
+; enforced here instead. 0 = ignore, 1 = warn, 2 = error.
+; exclude_addons MUST stay true -- GUT is third-party and is not fully typed,
+; so without this the addon itself fails the build.
+gdscript/warnings/enable=true
+gdscript/warnings/exclude_addons=true
+gdscript/warnings/untyped_declaration=2
+; `:=` is still a static type, so inference is allowed. Bare `var x = 1` is not,
+; and that is what untyped_declaration above catches.
+gdscript/warnings/inferred_declaration=0
+gdscript/warnings/unsafe_property_access=2
+gdscript/warnings/unsafe_method_access=2
+gdscript/warnings/unsafe_cast=2
+gdscript/warnings/unsafe_call_argument=2
+gdscript/warnings/unsafe_void_return=2
+gdscript/warnings/return_value_discarded=1
+gdscript/warnings/shadowed_variable=2
+gdscript/warnings/unused_variable=2
+gdscript/warnings/standalone_expression=2
+gdscript/warnings/integer_division=2
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[input]
+
+; ARPG_SPEC.md section 4.8: all input goes through named actions, never
+; hardcoded keycodes -- including the mouse, as of the UI pass.
+toggle_inventory={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":73,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+toggle_character={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":67,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+use_skill={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":81,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+drink_potion={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":82,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+
+; 4194336 is KEY_F5. It was 4194332 (KEY_F1) until a play test found that the
+; key the options panel advertises as "F5 save" saved nothing, while an
+; undocumented F1 saved silently. Keycodes serialise here as bare integers, so a
+; wrong one binds perfectly to the wrong key -- the same failure mode the .tres
+; enum values have, and equally invisible without pressing the key.
+save_game={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194336,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+toggle_minimap={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":77,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+toggle_options={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+interact={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":70,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+
+; Section 4.8's "all input goes through named actions, never hardcoded" finally
+; includes the mouse. button_index 1 is MOUSE_BUTTON_LEFT; it serialises as a
+; bare integer here exactly as keycodes do, with the same failure mode -- a
+; wrong number binds perfectly to the wrong button. tests/test_shell.gd pins it.
+primary_action={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":1,"canceled":false,"pressed":false,"double_click":false,"script":null)
+]
+}
+
+; Hotbar slots. 49-52 are physical KEY_1 to KEY_4. Hero.HOTBAR_SLOTS must agree
+; with how many of these exist; test_shell.gd checks that it does.
+hotbar_1={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":49,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+hotbar_2={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":50,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+hotbar_3={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":51,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+hotbar_4={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":52,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+
+[physics]
+
+; ARPG_SPEC.md section 3: fixed 60 Hz simulation tick. The simulation is driven
+; from _physics_process, never from _process.
+common/physics_ticks_per_second=60
+common/physics_interpolation=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0

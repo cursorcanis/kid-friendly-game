@@ -1,0 +1,257 @@
+; Playable classes and their skill trees. ARPG_SPEC.md sections 3, 4.4.
+;
+; Names are invented for this project (section 1). Three classes, twelve skills
+; each, across three branches of four rows.
+;
+; Enum mapping for hand editing:
+;   kind:        0 PASSIVE  1 ACTIVE
+;   damage_type: 0 PHYSICAL  1 FIRE  2 COLD  3 LIGHTNING  4 POISON
+;   stat:        0 MIGHT   1 AGILITY  2 FOCUS   3 VIGOR   4 MAX_LIFE  5 ARMOR
+;                6 RES_PHYS  7 RES_FIRE  8 RES_COLD  9 RES_LIGHTNING
+;                10 RES_POISON  11 FLAT_PHYS  12 FLAT_FIRE  13 FLAT_COLD
+;                14 FLAT_LIGHTNING  15 FLAT_POISON  16 DAMAGE_PERCENT
+;                17 CRIT_CHANCE  18 CRIT_MULT  19 MOVE_SPEED  20 ATTACK_SPEED
+;
+; life_regen_percent is a percentage of max_life, so it is NOT comparable between
+; classes as written. Absolute recovery is base_life x pct, and because the
+; percentages were originally ordered the same way as the pools the formulation
+; doubled the intended spread: 2.5/2.0/1.6 against pools of 130/96/88 reads as an
+; intended 1 : 0.80 : 0.64 and delivered 1 : 0.59 : 0.43. tools/bench_balance.gd
+; --burst identified that as the largest single term in the class death-rate
+; spread. Work in life-per-second before changing one of these.
+;
+; 2026-11-15: the owner raised the Kestrel's base_life 96 -> 108. Its percentage
+; went 2.7 -> 2.4 with it so recovery stays the authored 2.6 life a second
+; (108 x 2.4%) and the change is the pool alone. The note below predates that.
+;
+; The Kestrel's value is set to restore that intended ratio and for no other
+; reason: 130 x 2.5% x 0.80 / 96 = 2.71. It is NOT tuned to a depth target. Raising
+; it further to 3.4 (the equal-absolute-recovery anchor) buys +0.27 floors at 48
+; paired seeds, p = 0.48 -- indistinguishable from zero, so recovery is EXHAUSTED
+; as a lever past this ratio and the Kestrel's remaining gap is not a dosage
+; problem. 2.7 over 2.0 is worth a real +0.73 floors of median depth, p = 0.023. The Emberwright's 2.4 is the same repair,
+; same arithmetic: 130 x 2.5% x 0.64 / 88 = 2.36. Twelve seeds cannot measure
+; either, because a per-seed outcome is chaotic in this constant -- use 48 and a
+; paired test. See NOTES.md before changing one.
+;
+; As with the affix pool, a wrong stat index loads fine and modifies the wrong
+; thing. test_progression.gd checks every skill's row/branch/rank bounds and
+; that each class's tree is complete and reachable.
+;
+; How many actives a class gets, and why it is not "as many as possible": every
+; active is a passive that is not there, since a tree is exactly twelve skills.
+; Three is the working ceiling — Hero.HOTBAR_SLOTS is 4, and a fourth button
+; competing for the same mana pool would mean three of them are never pressed.
+;
+; The Warden's three are deliberately one per role rather than three swings:
+;   Cleaving Blow  b1 r0   near, wide     the crowd it is standing in
+;   Tremor         b2 r1   far, narrow    the archer it cannot walk to
+;   Executioner    b1 r3   near, single   the one thing worth a long cooldown
+; They are separated by reach and area, not by damage type — the Warden is a
+; physical class and giving it an element to solve physical resistance would be
+; solving it as some other class. World.use_skill reads exactly those two
+; fields, so the difference is real rather than flavour text.
+[gd_resource type="Resource" script_class="ClassTable" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/sim/progression/skill.gd" id="1_skill"]
+[ext_resource type="Script" path="res://scripts/sim/progression/class_def.gd" id="2_class"]
+[ext_resource type="Script" path="res://scripts/sim/progression/class_table.gd" id="3_table"]
+
+[sub_resource type="Resource" id="c_squire"]
+script = ExtResource("2_class")
+id = &"squire"
+display_name = "The Squire"
+tagline = "Seven years old, a wooden sword and a bin lid. Brave as anything."
+start_might = 9
+start_agility = 4
+start_focus = 3
+start_vigor = 9
+base_life = 200
+base_mana = 30
+base_armor = 13
+base_speed = 4.3
+base_crit_chance = 0.05
+base_crit_multiplier = 1.5
+unarmed_min = 4
+unarmed_max = 7
+unarmed_cooldown_ticks = 30
+starting_weapon_id = &"play_sword"
+starting_offhand_id = &"bin_lid"
+starting_skill_id = &"s_big_swing"
+mana_regen_percent = 2.0
+life_regen_percent = 2.5
+monster_life_scale = 0.7
+monster_damage_scale = 0.6
+
+[sub_resource type="Resource" id="s_tough_cookie"]
+script = ExtResource("1_skill")
+id = &"s_tough_cookie"
+display_name = "Tough Cookie"
+description = "Scrapes and bumps just bounce off."
+class_id = &"squire"
+branch = 0
+row = 0
+max_rank = 5
+kind = 0
+stat = 5
+value_per_rank = 8.0
+
+[sub_resource type="Resource" id="s_brave_heart"]
+script = ExtResource("1_skill")
+id = &"s_brave_heart"
+display_name = "Brave Heart"
+description = "Lots of practice at not falling over."
+class_id = &"squire"
+branch = 0
+row = 1
+max_rank = 5
+kind = 0
+stat = 4
+value_per_rank = 14.0
+
+[sub_resource type="Resource" id="s_lid_up"]
+script = ExtResource("1_skill")
+id = &"s_lid_up"
+display_name = "Lid Up!"
+description = "Get the bin lid in the way first."
+class_id = &"squire"
+branch = 0
+row = 2
+max_rank = 5
+kind = 0
+stat = 6
+value_per_rank = 3.0
+
+[sub_resource type="Resource" id="s_cant_push_me"]
+script = ExtResource("1_skill")
+id = &"s_cant_push_me"
+display_name = "Can't Push Me Over"
+description = "Plant your sneakers and stay put."
+class_id = &"squire"
+branch = 0
+row = 3
+max_rank = 3
+kind = 0
+stat = 5
+value_per_rank = 20.0
+
+[sub_resource type="Resource" id="s_big_swing"]
+script = ExtResource("1_skill")
+id = &"s_big_swing"
+display_name = "Big Swing"
+description = "A huge swing of the wooden sword that bonks everything nearby."
+class_id = &"squire"
+branch = 1
+row = 0
+max_rank = 5
+kind = 1
+mana_cost = 8
+cooldown_ticks = 90
+damage_type = 0
+damage_percent_per_rank = 70.0
+radius_tiles = 1.9
+range_tiles = 1.7
+
+[sub_resource type="Resource" id="s_strong_arms"]
+script = ExtResource("1_skill")
+id = &"s_strong_arms"
+display_name = "Strong Arms"
+description = "Every bonk lands a bit harder."
+class_id = &"squire"
+branch = 1
+row = 1
+max_rank = 5
+kind = 0
+stat = 11
+value_per_rank = 3.0
+
+[sub_resource type="Resource" id="s_sneaky_poke"]
+script = ExtResource("1_skill")
+id = &"s_sneaky_poke"
+display_name = "Sneaky Poke"
+description = "Aim for the tickly spots."
+class_id = &"squire"
+branch = 1
+row = 2
+max_rank = 5
+kind = 0
+stat = 16
+value_per_rank = 5.0
+
+[sub_resource type="Resource" id="s_mighty_bonk"]
+script = ExtResource("1_skill")
+id = &"s_mighty_bonk"
+display_name = "Mighty Bonk"
+description = "One enormous bonk for the biggest baddie."
+class_id = &"squire"
+branch = 1
+row = 3
+max_rank = 3
+kind = 1
+mana_cost = 16
+cooldown_ticks = 165
+damage_type = 0
+damage_percent_per_rank = 125.0
+radius_tiles = 0.0
+range_tiles = 1.7
+
+[sub_resource type="Resource" id="s_fast_sneakers"]
+script = ExtResource("1_skill")
+id = &"s_fast_sneakers"
+display_name = "Fast Sneakers"
+description = "Light-up sneakers are the fastest kind."
+class_id = &"squire"
+branch = 2
+row = 0
+max_rank = 5
+kind = 0
+stat = 19
+value_per_rank = 2.0
+
+[sub_resource type="Resource" id="s_stomp_stomp"]
+script = ExtResource("1_skill")
+id = &"s_stomp_stomp"
+display_name = "Stomp Stomp"
+description = "Stomp so hard the ground goes BOOM and wobbles them over."
+class_id = &"squire"
+branch = 2
+row = 1
+max_rank = 5
+kind = 1
+mana_cost = 11
+cooldown_ticks = 105
+damage_type = 0
+damage_percent_per_rank = 48.0
+radius_tiles = 1.4
+range_tiles = 5.2
+
+[sub_resource type="Resource" id="s_juice_box"]
+script = ExtResource("1_skill")
+id = &"s_juice_box"
+display_name = "Juice Box Break"
+description = "A quick sip and back to it."
+class_id = &"squire"
+branch = 2
+row = 2
+max_rank = 5
+kind = 0
+stat = 20
+value_per_rank = 3.0
+
+[sub_resource type="Resource" id="s_never_give_up"]
+script = ExtResource("1_skill")
+id = &"s_never_give_up"
+display_name = "Never Give Up"
+description = "Still standing. Still smiling."
+class_id = &"squire"
+branch = 2
+row = 3
+max_rank = 3
+kind = 0
+stat = 4
+value_per_rank = 30.0
+
+[resource]
+script = ExtResource("3_table")
+classes = Array[ClassDef]([SubResource("c_squire")])
+skills = Array[Skill]([SubResource("s_tough_cookie"), SubResource("s_brave_heart"), SubResource("s_lid_up"), SubResource("s_cant_push_me"), SubResource("s_big_swing"), SubResource("s_strong_arms"), SubResource("s_sneaky_poke"), SubResource("s_mighty_bonk"), SubResource("s_fast_sneakers"), SubResource("s_stomp_stomp"), SubResource("s_juice_box"), SubResource("s_never_give_up")])

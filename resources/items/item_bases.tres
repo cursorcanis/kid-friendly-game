@@ -1,0 +1,336 @@
+; Item bases. ARPG_SPEC.md sections 3 and 4.5.
+;
+; Enum mapping for hand editing:
+;   slot:     0 HEAD  1 CHEST  2 HANDS  3 FEET  4 BELT  5 RING  6 AMULET
+;             7 MAIN_HAND  8 OFF_HAND  9 GEM
+;   category: 0 ARMOUR  1 JEWELLERY  2 WEAPON  3 SHIELD  4 GEM
+;   gem_stat: same StatKey mapping as the affix pool (12 FLAT_FIRE,
+;             13 FLAT_COLD, 14 FLAT_LIGHTNING, 5 ARMOR, 4 MAX_LIFE)
+;
+; Every one of section 4.5's ten equipment positions must be fillable, so there
+; is at least one base per slot at item level 1. A slot with no level-1 base
+; would be a slot the player can never fill on floor 1, which reads as a bug in
+; the loot system rather than as scarcity.
+;
+; grid_size is the footprint in the bag. Section 4.5 wants items to occupy
+; multiple cells, so a two-handed weapon costs real space and a ring costs one.
+[gd_resource type="Resource" script_class="ItemBaseTable" load_steps=27 format=3]
+
+[ext_resource type="Script" path="res://scripts/sim/item/item_base.gd" id="1_base"]
+[ext_resource type="Script" path="res://scripts/sim/item/item_base_table.gd" id="2_table"]
+
+[sub_resource type="Resource" id="cap"]
+script = ExtResource("1_base")
+id = &"riveted_cap"
+display_name = "Riveted Cap"
+slot = 0
+category = 0
+grid_size = Vector2i(2, 2)
+min_item_level = 1
+armor = 6
+base_value = 12
+max_sockets = 1
+
+[sub_resource type="Resource" id="helm"]
+script = ExtResource("1_base")
+id = &"warded_helm"
+display_name = "Warded Helm"
+slot = 0
+category = 0
+grid_size = Vector2i(2, 2)
+min_item_level = 9
+armor = 18
+base_value = 40
+max_sockets = 2
+
+[sub_resource type="Resource" id="jerkin"]
+script = ExtResource("1_base")
+id = &"quilted_jerkin"
+display_name = "Quilted Jerkin"
+slot = 1
+category = 0
+grid_size = Vector2i(2, 3)
+min_item_level = 1
+armor = 12
+base_value = 20
+max_sockets = 2
+
+[sub_resource type="Resource" id="hauberk"]
+script = ExtResource("1_base")
+id = &"scaled_hauberk"
+display_name = "Scaled Hauberk"
+slot = 1
+category = 0
+grid_size = Vector2i(2, 3)
+min_item_level = 10
+armor = 34
+base_value = 62
+max_sockets = 3
+
+[sub_resource type="Resource" id="gloves"]
+script = ExtResource("1_base")
+id = &"hide_gloves"
+display_name = "Hide Gloves"
+slot = 2
+category = 0
+grid_size = Vector2i(2, 2)
+min_item_level = 1
+armor = 4
+base_value = 10
+max_sockets = 1
+
+[sub_resource type="Resource" id="gauntlets"]
+script = ExtResource("1_base")
+id = &"banded_gauntlets"
+display_name = "Banded Gauntlets"
+slot = 2
+category = 0
+grid_size = Vector2i(2, 2)
+min_item_level = 9
+armor = 13
+base_value = 34
+max_sockets = 2
+
+[sub_resource type="Resource" id="boots"]
+script = ExtResource("1_base")
+id = &"traveller_boots"
+display_name = "Traveller's Boots"
+slot = 3
+category = 0
+grid_size = Vector2i(2, 2)
+min_item_level = 1
+armor = 5
+base_value = 11
+max_sockets = 1
+
+[sub_resource type="Resource" id="greaves"]
+script = ExtResource("1_base")
+id = &"plated_greaves"
+display_name = "Plated Greaves"
+slot = 3
+category = 0
+grid_size = Vector2i(2, 2)
+min_item_level = 9
+armor = 15
+base_value = 36
+max_sockets = 2
+
+[sub_resource type="Resource" id="belt"]
+script = ExtResource("1_base")
+id = &"corded_belt"
+display_name = "Corded Belt"
+slot = 4
+category = 0
+grid_size = Vector2i(2, 1)
+min_item_level = 1
+armor = 3
+base_value = 9
+max_sockets = 1
+
+[sub_resource type="Resource" id="girdle"]
+script = ExtResource("1_base")
+id = &"studded_girdle"
+display_name = "Studded Girdle"
+slot = 4
+category = 0
+grid_size = Vector2i(2, 1)
+min_item_level = 10
+armor = 11
+base_value = 32
+max_sockets = 1
+
+[sub_resource type="Resource" id="ring"]
+script = ExtResource("1_base")
+id = &"copper_band"
+display_name = "Copper Band"
+slot = 5
+category = 1
+grid_size = Vector2i(1, 1)
+min_item_level = 1
+base_value = 18
+
+[sub_resource type="Resource" id="signet"]
+script = ExtResource("1_base")
+id = &"jasper_signet"
+display_name = "Jasper Signet"
+slot = 5
+category = 1
+grid_size = Vector2i(1, 1)
+min_item_level = 11
+base_value = 54
+
+[sub_resource type="Resource" id="amulet"]
+script = ExtResource("1_base")
+id = &"bone_charm"
+display_name = "Lucky Charm"
+slot = 6
+category = 1
+grid_size = Vector2i(1, 1)
+min_item_level = 1
+base_value = 22
+
+[sub_resource type="Resource" id="hatchet"]
+script = ExtResource("1_base")
+id = &"notched_hatchet"
+display_name = "Notched Hatchet"
+slot = 7
+category = 2
+grid_size = Vector2i(2, 3)
+min_item_level = 1
+damage_min = 5
+damage_max = 10
+attack_cooldown_ticks = 26
+attack_range = 1.5
+base_value = 24
+max_sockets = 2
+
+[sub_resource type="Resource" id="cleaver"]
+script = ExtResource("1_base")
+id = &"broad_cleaver"
+display_name = "Broad Sword"
+slot = 7
+category = 2
+grid_size = Vector2i(2, 3)
+min_item_level = 8
+damage_min = 12
+damage_max = 22
+attack_cooldown_ticks = 32
+attack_range = 1.6
+base_value = 58
+max_sockets = 3
+
+[sub_resource type="Resource" id="dirk"]
+script = ExtResource("1_base")
+id = &"fenwood_dirk"
+display_name = "Fenwood Dirk"
+slot = 7
+category = 2
+grid_size = Vector2i(1, 2)
+min_item_level = 1
+damage_min = 3
+damage_max = 6
+attack_cooldown_ticks = 17
+attack_range = 1.4
+base_value = 22
+max_sockets = 1
+
+[sub_resource type="Resource" id="rod"]
+script = ExtResource("1_base")
+id = &"cinder_rod"
+display_name = "Cinder Rod"
+slot = 7
+category = 2
+grid_size = Vector2i(1, 3)
+min_item_level = 1
+damage_min = 4
+damage_max = 9
+attack_cooldown_ticks = 30
+attack_range = 1.6
+base_value = 26
+max_sockets = 2
+
+[sub_resource type="Resource" id="buckler"]
+script = ExtResource("1_base")
+id = &"oak_buckler"
+display_name = "Oak Buckler"
+slot = 8
+category = 3
+grid_size = Vector2i(2, 2)
+min_item_level = 1
+armor = 9
+base_value = 16
+max_sockets = 2
+
+[sub_resource type="Resource" id="gem_ruby"]
+script = ExtResource("1_base")
+id = &"cinder_shard"
+display_name = "Cinder Shard"
+slot = 9
+category = 4
+grid_size = Vector2i(1, 1)
+min_item_level = 1
+base_value = 30
+gem_stat = 12
+gem_value = 6.0
+
+[sub_resource type="Resource" id="gem_sapphire"]
+script = ExtResource("1_base")
+id = &"hoarfrost_shard"
+display_name = "Hoarfrost Shard"
+slot = 9
+category = 4
+grid_size = Vector2i(1, 1)
+min_item_level = 1
+base_value = 30
+gem_stat = 13
+gem_value = 6.0
+
+[sub_resource type="Resource" id="gem_topaz"]
+script = ExtResource("1_base")
+id = &"stormglass_shard"
+display_name = "Stormglass Shard"
+slot = 9
+category = 4
+grid_size = Vector2i(1, 1)
+min_item_level = 1
+base_value = 30
+gem_stat = 14
+gem_value = 6.0
+
+[sub_resource type="Resource" id="gem_iron"]
+script = ExtResource("1_base")
+id = &"ironheart_shard"
+display_name = "Ironheart Shard"
+slot = 9
+category = 4
+grid_size = Vector2i(1, 1)
+min_item_level = 1
+base_value = 34
+gem_stat = 5
+gem_value = 14.0
+
+[sub_resource type="Resource" id="gem_blood"]
+script = ExtResource("1_base")
+id = &"bloodstone_shard"
+display_name = "Ruby Shard"
+slot = 9
+category = 4
+grid_size = Vector2i(1, 1)
+min_item_level = 1
+base_value = 34
+gem_stat = 4
+gem_value = 20.0
+
+; The Squire's starting gear (2026-12-03): the hatchet's and the buckler's
+; numbers, so he is exactly as strong. Item level 999: never dropped or sold,
+; only handed to him at the start (ClassDef.starting_weapon_id / offhand_id).
+[sub_resource type="Resource" id="play_sword"]
+script = ExtResource("1_base")
+id = &"play_sword"
+display_name = "Rough Wooden Sword"
+slot = 7
+category = 2
+grid_size = Vector2i(1, 3)
+min_item_level = 999
+damage_min = 5
+damage_max = 10
+attack_cooldown_ticks = 26
+attack_range = 1.5
+base_value = 2
+max_sockets = 2
+
+[sub_resource type="Resource" id="bin_lid"]
+script = ExtResource("1_base")
+id = &"bin_lid"
+display_name = "Bin-Lid Shield"
+slot = 8
+category = 3
+grid_size = Vector2i(2, 2)
+min_item_level = 999
+armor = 9
+base_value = 2
+max_sockets = 2
+
+[resource]
+script = ExtResource("2_table")
+bases = Array[ItemBase]([SubResource("cap"), SubResource("helm"), SubResource("jerkin"), SubResource("hauberk"), SubResource("gloves"), SubResource("gauntlets"), SubResource("boots"), SubResource("greaves"), SubResource("belt"), SubResource("girdle"), SubResource("ring"), SubResource("signet"), SubResource("amulet"), SubResource("hatchet"), SubResource("cleaver"), SubResource("dirk"), SubResource("rod"), SubResource("buckler"), SubResource("gem_ruby"), SubResource("gem_sapphire"), SubResource("gem_topaz"), SubResource("gem_iron"), SubResource("gem_blood"), SubResource("play_sword"), SubResource("bin_lid")])

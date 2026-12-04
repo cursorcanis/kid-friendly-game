@@ -4,6 +4,14 @@ Written the night of 2026-12-03/04 when the owner paused for the day. Start
 here next session in **this folder**
 (`C:\Users\alfre\Desktop\_desktop\_projects\_kid_safe_game`).
 
+**FIRST, before the next overnight render (owner, 2026-12-04):** point the
+watchdog at the Desktop app's port, or close one of the two ComfyUI servers
+first. Comfy Desktop now serves on alea's 127.0.0.1:8001; `kid_music_guard.ps1`,
+`tools/music_watchdog.py` and the original repo's `tools/alea_watchdog.py` still
+watch 8000 and restart `game_comfyui.bat`, which would start a second server
+beside Desktop on the 4 GB card. Check what is listening (8000/8001) and make
+sure exactly one server runs before queuing anything.
+
 Repo: https://github.com/cursorcanis/kid-friendly-game (pushed). It is a
 **SHA-256** repository: git refuses to push SHA-1 history into it, so this
 folder's `.git` is a clone of it (the copy's first three local commits were

@@ -78,6 +78,16 @@ queue is empty, re-submits every job whose mp3 is not yet in
    shortcut is the pattern; see the original repo's NOTES.md).
 4. Commit and push to cursorcanis/kid-friendly-game after each step.
 
+## Update 2026-12-04 morning
+
+- **All 14 kid themes finished** (guard log: "03:16:02 all done"), in alea's
+  `Documents\ComfyUI\output\music\kid_*_xl_*.mp3`.
+- The owner updated Comfy Desktop; it now serves on alea **127.0.0.1:8001**
+  (ComfyUI 0.47.0, the latest release). My headless server on 8000 was stopped
+  so only one server uses the card. Tunnel `-L 8001:127.0.0.1:8001`; the guard
+  and the original repo's alea_watchdog.py still assume 8000 -- update them
+  before reuse.
+
 ## Notes
 
 - alea's ComfyUI dies every few hours with an access violation; the original

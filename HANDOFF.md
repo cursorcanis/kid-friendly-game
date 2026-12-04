@@ -85,7 +85,13 @@ queue is empty, re-submits every job whose mp3 is not yet in
   (`resources/icon/game_icon.png/.ico`); `Desktop\The Squire's Adventure.lnk`
   runs Godot on this folder.
 
-## Still to do
+- **The music is in, in both games** (kid `20cbf55`, main `7691fc7`): the
+  owner's picks Town A, Forest B, Dungeon A, Caves A, Desert A, Castle A,
+  Mountain A (A = seed 3001, B = 3002), looped at ~-17.7 dB. Here they are the
+  floor beds; in the main game `ambience_<kind>_kid.ogg`, for the Squire only.
+  Review page: https://claude.ai/artifact/CtaiGzzqEudgocTXALEkne
+
+## Still to do (the music item below is DONE)
 
 1. **The music, for BOTH games** (owner, 2026-12-04: "play it in both games for
    the Squire"): loop each picked theme twice -- here as

@@ -21,11 +21,11 @@ signal sound_requested(cue: StringName)
 
 const PADDING: float = 14.0
 
-const BG_COLOR := Color(0.07, 0.07, 0.09, 0.94)
-const BORDER_COLOR := Color(0.42, 0.40, 0.48)
-const SLOT_LABEL_COLOR := Color(0.62, 0.62, 0.70)
-const HEADING_COLOR := Color(0.92, 0.92, 0.96)
-const REFUSAL_COLOR := Color(0.95, 0.55, 0.45)
+const BG_COLOR := KidStyle.PANEL
+const BORDER_COLOR := KidStyle.BORDER
+const SLOT_LABEL_COLOR := KidStyle.INK_DIM
+const HEADING_COLOR := KidStyle.HEADING
+const REFUSAL_COLOR := KidStyle.WARN
 
 const TOOLTIP_WIDTH: float = 260.0
 
@@ -286,8 +286,7 @@ func _draw() -> void:
 	if _hero == null or not visible:
 		return
 	var font: Font = ThemeDB.fallback_font
-	draw_rect(Rect2(Vector2.ZERO, size), BG_COLOR)
-	draw_rect(Rect2(Vector2.ZERO, size), BORDER_COLOR, false, 2.0)
+	KidStyle.panel(self, Rect2(Vector2.ZERO, size))
 
 	if font != null:
 		draw_string(font, Vector2(PADDING, PADDING + 20.0), "Inventory",

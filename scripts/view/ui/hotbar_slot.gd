@@ -12,15 +12,15 @@ extends Control
 ## fixes both the key label and the skill it shows.
 var index: int = 0
 
-const BG_EMPTY := Color(0.10, 0.10, 0.13, 0.85)
-const BG_READY := Color(0.17, 0.17, 0.22, 0.92)
-const BG_UNAFFORDABLE := Color(0.15, 0.11, 0.12, 0.92)
-const SWEEP_COLOR := Color(0.02, 0.02, 0.03, 0.72)
-const BORDER := Color(0.38, 0.36, 0.44)
+const BG_EMPTY := Color(1.0, 0.98, 0.92, 0.80)
+const BG_READY := Color(1.0, 1.0, 1.0, 0.96)
+const BG_UNAFFORDABLE := Color(0.96, 0.86, 0.86, 0.94)
+const SWEEP_COLOR := Color(0.20, 0.22, 0.38, 0.45)
+const BORDER := Color(1.0, 0.78, 0.30)
 const BORDER_ARMED := Color(0.98, 0.82, 0.35)
-const NAME_COLOR := Color(0.90, 0.90, 0.95)
-const KEY_COLOR := Color(0.72, 0.72, 0.80)
-const COST_COLOR := Color(0.45, 0.62, 0.95)
+const NAME_COLOR := Color(0.20, 0.22, 0.38)
+const KEY_COLOR := Color(0.40, 0.44, 0.58)
+const COST_COLOR := Color(0.22, 0.48, 0.92)
 const COST_SHORT := Color(0.92, 0.45, 0.42)
 const COOLDOWN_COLOR := Color(0.98, 0.82, 0.35)
 
@@ -33,7 +33,7 @@ const BADGE_RADIUS: int = 5
 const CORNER_STEPS: int = 6
 const NAME_FONT_SIZE: int = 11
 const BADGE_FONT_SIZE: int = 12
-const KEY_BADGE_BG := Color(0.05, 0.05, 0.07, 0.95)
+const KEY_BADGE_BG := Color(0.28, 0.50, 0.92, 0.95)
 const KEY_BADGE_TEXT := Color(0.95, 0.95, 1.0)
 const CAST_BADGE_BG := Color(0.35, 0.26, 0.06, 0.95)
 const CAST_BADGE_TEXT := Color(1.0, 0.86, 0.45)

@@ -96,6 +96,7 @@ var _audio: AudioView = null
 
 
 func _ready() -> void:
+	KidStyle.install()
 	Settings.apply_saved_once()
 	_audio = get_node_or_null("AudioView") as AudioView
 	if _audio != null:

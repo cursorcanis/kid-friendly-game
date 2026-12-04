@@ -11,22 +11,22 @@ extends Control
 ## the inventory panel is: the layout is a grid of uniform boxes, and forty of
 ## them as nodes costs more than it explains.
 
-const PANEL_BG := Color(0.07, 0.07, 0.09, 0.96)
-const PANEL_EDGE := Color(0.45, 0.42, 0.50)
-const TEXT := Color(0.88, 0.88, 0.92)
-const DIM_TEXT := Color(0.58, 0.58, 0.64)
-const HEADING := Color(0.96, 0.86, 0.55)
+const PANEL_BG := KidStyle.PANEL
+const PANEL_EDGE := KidStyle.BORDER
+const TEXT := KidStyle.INK
+const DIM_TEXT := KidStyle.INK_DIM
+const HEADING := KidStyle.HEADING
 
-const XP_BAR_BG := Color(0.14, 0.14, 0.18)
-const XP_BAR_FG := Color(0.55, 0.78, 0.95)
+const XP_BAR_BG := Color(0.88, 0.90, 0.96)
+const XP_BAR_FG := Color(0.40, 0.70, 0.98)
 
 ## Skill node states.
-const NODE_LOCKED := Color(0.20, 0.20, 0.24)
-const NODE_AVAILABLE := Color(0.28, 0.40, 0.30)
-const NODE_RANKED := Color(0.35, 0.55, 0.38)
-const NODE_MAXED := Color(0.96, 0.86, 0.55)
-const NODE_EDGE := Color(0.50, 0.50, 0.58)
-const NODE_ACTIVE_EDGE := Color(0.95, 0.60, 0.35)
+const NODE_LOCKED := Color(0.86, 0.87, 0.91)
+const NODE_AVAILABLE := Color(0.72, 0.90, 0.66)
+const NODE_RANKED := Color(0.46, 0.80, 0.42)
+const NODE_MAXED := Color(1.0, 0.80, 0.30)
+const NODE_EDGE := Color(0.55, 0.60, 0.76)
+const NODE_ACTIVE_EDGE := Color(0.96, 0.52, 0.30)
 
 const PADDING: float = 16.0
 const NODE_W: float = 132.0
@@ -165,8 +165,7 @@ func _draw() -> void:
 	if font == null:
 		return
 
-	draw_rect(Rect2(Vector2.ZERO, size), PANEL_BG)
-	draw_rect(Rect2(Vector2.ZERO, size), PANEL_EDGE, false, 2.0)
+	KidStyle.panel(self, Rect2(Vector2.ZERO, size))
 
 	_draw_header(font)
 	_draw_attributes(font)

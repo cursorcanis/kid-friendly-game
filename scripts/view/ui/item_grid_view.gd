@@ -16,18 +16,18 @@ extends RefCounted
 const CELL: float = 34.0
 const CELL_GAP: float = 2.0
 
-const CELL_COLOR := Color(0.14, 0.14, 0.18)
-const CELL_EDGE := Color(0.22, 0.22, 0.28)
-const HOVER_COLOR := Color(1.0, 1.0, 1.0, 0.16)
-const LABEL_COLOR := Color(0.62, 0.62, 0.70)
+const CELL_COLOR := KidStyle.CELL
+const CELL_EDGE := KidStyle.CELL_EDGE
+const HOVER_COLOR := Color(1.0, 0.85, 0.30, 0.30)
+const LABEL_COLOR := KidStyle.INK_DIM
 
 ## Matches EntityView.RARITY_COLORS so an item on the floor, in the bag, in the
 ## stash and on the shelf are all recognisably the same item.
 const RARITY_COLORS: Array[Color] = [
-	Color(0.82, 0.82, 0.86),
-	Color(0.45, 0.75, 1.00),
-	Color(1.00, 0.85, 0.30),
-	Color(1.00, 0.50, 0.15),
+	Color(0.52, 0.58, 0.72),
+	Color(0.22, 0.52, 0.95),
+	Color(0.88, 0.62, 0.04),
+	Color(0.95, 0.42, 0.10),
 ]
 
 

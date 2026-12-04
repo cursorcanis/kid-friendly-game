@@ -26,10 +26,10 @@ signal main_menu_requested
 ## The hit style was changed, so a sample hit can be played.
 signal hit_style_changed
 
-const HEADING_COLOR := Color(0.92, 0.92, 0.96)
-const SUBTLE_COLOR := Color(0.62, 0.62, 0.70)
-const VALUE_COLOR := Color(0.98, 0.82, 0.35)
-const NOTE_COLOR := Color(0.55, 0.85, 0.65)
+const HEADING_COLOR := KidStyle.HEADING
+const SUBTLE_COLOR := KidStyle.INK_DIM
+const VALUE_COLOR := KidStyle.GOLD
+const NOTE_COLOR := KidStyle.GOOD
 
 const ROW_MIN_WIDTH: float = 300.0
 const KEY_COLUMN_WIDTH: float = 96.0
@@ -118,6 +118,7 @@ func _build_menu_column() -> VBoxContainer:
 		# `bind` rather than a lambda closing over `index`: a lambda captures the
 		# variable, so every button would end up activating the last row.
 		button.pressed.connect(_activate.bind(index as Row))
+		KidStyle.style_button(button)
 		column.add_child(button)
 		_buttons.append(button)
 

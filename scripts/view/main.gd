@@ -61,6 +61,14 @@ var _profile_started_ms: int = 0
 
 
 func _ready() -> void:
+	# The kid-safe copy's rounded font everywhere, and a corner label that reads
+	# over grass, sand and stone alike.
+	KidStyle.install()
+	_fps_label.add_theme_font_override("font", KidStyle.font())
+	_fps_label.add_theme_font_size_override("font_size", 19)
+	_fps_label.add_theme_color_override("font_color", Color.WHITE)
+	_fps_label.add_theme_color_override("font_outline_color", Color(0.12, 0.14, 0.28, 0.9))
+	_fps_label.add_theme_constant_override("outline_size", 7)
 	_life_orb.potion_key = OptionsPanel.key_label("drink_potion")
 	# Phase 3 replaces the hand-authored TestMap with generated floors.
 	# TestMap stays in the tree for the tests, which want a layout whose correct

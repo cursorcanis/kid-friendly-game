@@ -12,38 +12,35 @@ extends RefCounted
 ## The lines, top to bottom. `fps` is `Engine.get_frames_per_second()`; zero or
 ## less means it is still warming up, and is reported as unknown rather than
 ## divided into a frame time that was never measured.
-static func lines(world: World, fps: int) -> PackedStringArray:
-	var rate: String = "-- fps    -- ms" if fps <= 0 else "%d fps   %.2f ms" % [fps, 1000.0 / float(fps)]
+## The kid-safe copy says it in plain words for a child (2026-12-04): no frame
+## rate, tick or tile, no "dmg" or "armour" -- who he is, where he is, his gold,
+## how many baddies are left, and the keys. `fps` is kept for the call sites.
+const PLACE_NAMES: Dictionary = {
+	"forest": "Forest", "desert": "Desert", "rooms": "Dungeon", "cavern": "Caves",
+	"castle": "Castle", "mountain": "Mountain", "town": "Town",
+}
+
+
+static func lines(world: World, _fps: int) -> PackedStringArray:
 	var hero: Hero = world.player
-	var floor_text: String = "depth %d (%s)   area lvl %d" % [
-		world.depth,
-		world.level.kind_name() if world.level != null else "hand-authored",
-		world.level.area_level if world.level != null else 1,
-	]
-	var weapon: Item = hero.equipment.main_hand_weapon()
-	var damage: String = "unarmed" if weapon == null \
-		else "%d-%d" % [hero.attack.min_damage, hero.attack.max_damage]
-
-	var class_name_text: String = hero.class_def.display_name if hero.class_def != null else "?"
-	var points: String = ""
-	if hero.attribute_points > 0 or hero.skill_points > 0:
-		points = "   %d attr / %d skill unspent" % [hero.attribute_points, hero.skill_points]
-	var level_text: String = "%s  lvl %d   xp %d%%%s" % [
-		class_name_text, hero.level,
-		roundi(hero.experience_into_level() * 100.0), points]
-
+	var who: String = hero.class_def.display_name if hero.class_def != null else "The Squire"
+	var level_text: String = "%s  ·  level %d  ·  %d%% to the next level" % [
+		who, hero.level, roundi(hero.experience_into_level() * 100.0)]
+	var place: String = "Town"
+	if world.level != null:
+		place = str(PLACE_NAMES.get(world.level.kind_name(), world.level.kind_name().capitalize()))
+	var where: String = place if world.in_town() else "%s  ·  floor %d" % [place, world.depth]
 	var out := PackedStringArray([
-		rate,
-		"tick %d   tile %s" % [world.tick, str(hero.tile())],
 		level_text,
-		floor_text,
-		"baddies %d   tumbles %d" % [world.living_monsters().size(), world.player_deaths],
-		"%d gold   dmg %s   armour %d" % [hero.gold, damage, hero.stats.armor],
-		"[I] bag   [C] sheet   [M] map",
-		prompt(world),
+		where,
+		"%d gold  ·  %d baddies left" % [hero.gold, world.living_monsters().size()],
 	])
+	if hero.attribute_points > 0 or hero.skill_points > 0:
+		out.append("You have points to spend!  Press [C]")
+	out.append("[I] bag   [C] me   [M] map")
+	out.append(prompt(world))
 	if not hero.is_alive():
-		var _ok: int = out.insert(2, "DEAD  respawn in %.1fs" % (
+		var _ok: int = out.insert(0, "Oops!  Back up in %.1fs" % (
 			float(world.respawn_countdown) / float(World.TICK_RATE)))
 	return out
 

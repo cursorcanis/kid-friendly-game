@@ -22,18 +22,18 @@ const COLUMN_GAP: float = 30.0
 const ROW_HEIGHT: float = 30.0
 const SHELF_WIDTH: float = 320.0
 
-const BG_COLOR := Color(0.07, 0.07, 0.09, 0.94)
-const BORDER_COLOR := Color(0.42, 0.40, 0.48)
-const HEADING_COLOR := Color(0.92, 0.92, 0.96)
-const SUBTLE_COLOR := Color(0.62, 0.62, 0.70)
-const GOLD_COLOR := Color(0.98, 0.82, 0.35)
-const REFUSED_COLOR := Color(0.95, 0.55, 0.45)
-const ROW_COLOR := Color(0.14, 0.14, 0.18)
-const ROW_HOVER := Color(0.21, 0.21, 0.27)
-const UNAFFORDABLE := Color(0.45, 0.45, 0.50)
+const BG_COLOR := KidStyle.PANEL
+const BORDER_COLOR := KidStyle.BORDER
+const HEADING_COLOR := KidStyle.HEADING
+const SUBTLE_COLOR := KidStyle.INK_DIM
+const GOLD_COLOR := KidStyle.GOLD
+const REFUSED_COLOR := KidStyle.WARN
+const ROW_COLOR := KidStyle.ROW
+const ROW_HOVER := KidStyle.ROW_HOVER
+const UNAFFORDABLE := Color(0.62, 0.64, 0.72)
 
-const TOOLTIP_BG := Color(0.04, 0.04, 0.06, 0.97)
-const TOOLTIP_EDGE := Color(0.50, 0.48, 0.56)
+const TOOLTIP_BG := Color(1.0, 1.0, 0.97, 0.98)
+const TOOLTIP_EDGE := KidStyle.BORDER
 const TOOLTIP_WIDTH: float = 260.0
 
 var _hero: Hero = null
@@ -183,8 +183,7 @@ func _draw() -> void:
 	if _hero == null or _vendor == null or not visible:
 		return
 	var font: Font = ThemeDB.fallback_font
-	draw_rect(Rect2(Vector2.ZERO, size), BG_COLOR)
-	draw_rect(Rect2(Vector2.ZERO, size), BORDER_COLOR, false, 2.0)
+	KidStyle.panel(self, Rect2(Vector2.ZERO, size))
 
 	if font != null:
 		draw_string(font, Vector2(PADDING, PADDING + 20.0), "Trader",

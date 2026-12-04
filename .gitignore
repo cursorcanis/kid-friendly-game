@@ -43,3 +43,6 @@ _comfyui_generated_assets/_music/*
 _comfyui_generated_assets/_iron_warden/*/
 _comfyui_generated_assets/_props/_*
 _comfyui_generated_assets/_save_backups/
+
+# Raw music renders (picks are looped into resources/audio/music)
+_kid_music/

@@ -12,11 +12,11 @@ extends Control
 
 ## How dark it gets at the far edge. Full black would make a dungeon
 ## unnavigable; this is a mood, not a fog-of-war.
-const DARKNESS: float = 0.52
+const DARKNESS: float = 0.18  # the kid-safe copy: a whisper of shade, not a crypt (2026-12-04)
 
 ## Outdoors it is day (2026-11-14): the dark at the edge of the screen is a
 ## haze, not the dark of a crypt. Read off the floor kind each frame.
-const DAYLIGHT_DARKNESS: float = 0.22
+const DAYLIGHT_DARKNESS: float = 0.08
 
 ## Screen pixels from the player at which the dark reaches full strength. Beyond
 ## this the screen is filled flat, so the value is a real limit rather than a

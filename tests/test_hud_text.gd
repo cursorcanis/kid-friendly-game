@@ -15,24 +15,29 @@ func _stand(world: World, tile: Vector2i) -> void:
 
 # --- HudText -------------------------------------------------------------------
 
-func test_a_warming_up_frame_rate_reads_as_unknown() -> void:
-	var lines: PackedStringArray = HudText.lines(_town(), 0)
-	assert_eq(lines[0], "-- fps    -- ms")
-
-
-func test_a_frame_rate_reads_with_its_frame_time() -> void:
+func test_the_corner_speaks_plainly_to_a_child() -> void:
 	var lines: PackedStringArray = HudText.lines(_town(), 60)
-	assert_eq(lines[0], "60 fps   16.67 ms")
+	assert_string_starts_with(lines[0], "The Squire  ·  level 1")
+	assert_eq(lines[1], "Town")
+	for line: String in lines:
+		assert_false(line.contains("fps") or line.contains("tick") or line.contains("dmg"),
+			"no grown-up numbers in the corner: %s" % line)
 
 
-func test_the_dead_are_told_how_long_until_they_are_not() -> void:
+func test_a_floor_is_named_with_its_number() -> void:
+	var world: World = _town()
+	assert_true(world.descend())
+	assert_eq(HudText.lines(world, 60)[1], "Forest  ·  floor 1")
+
+
+func test_a_tumble_says_how_long_until_he_is_back_up() -> void:
 	var world: World = _town()
 	var alive: int = HudText.lines(world, 60).size()
 	world.player.stats.life = 0
 	world.respawn_countdown = World.TICK_RATE * 3
 	var lines: PackedStringArray = HudText.lines(world, 60)
 	assert_eq(lines.size(), alive + 1)
-	assert_eq(lines[2], "DEAD  respawn in 3.0s")
+	assert_eq(lines[0], "Oops!  Back up in 3.0s")
 
 
 func test_beside_the_stash_the_prompt_says_so() -> void:

@@ -57,7 +57,27 @@ queue is empty, re-submits every job whose mp3 is not yet in
    others' loudness (~-18 dB mean, `--gain`). `ambience_town` also plays on the
    menu.
 
-## Order for tomorrow
+## Done 2026-12-04 (pushed)
+
+- **Kid-friendly in-game screens** (`b0f2f3f`): `scripts/view/ui/kid_style.gd`
+  (Fredoka installed as the fallback font at start-up; cream rounded panels with
+  a sunny border; dark ink). Bag, character sheet, stash, trader, pause menu
+  (rounded blue buttons), hotbar restyled; rarity colours deepened; the HUD
+  corner speaks plainly ('The Squire · level 4', 'Forest · floor 2', 'Oops!
+  Back up in 3s'); gloom 18% indoors / 8% outdoors. Seen on screen.
+- **Icon and desktop shortcut** (`ac00976`): the Squire on a sky-blue badge
+  (`resources/icon/game_icon.png/.ico`); `Desktop\The Squire's Adventure.lnk`
+  runs Godot on this folder.
+
+## Still to do
+
+1. **The music**: all 14 renders are on alea, but alea kept dropping off the
+   network on 2026-12-04 so they were not yet copied. Copy, review page, loop
+   the picks (see above).
+2. Maybe: the world art itself is still the original's dark stone in town and
+   dungeons; the owner might want brighter, storybook ground and walls.
+
+## (Done) Order for tomorrow
 
 1. Collect the music (above), show the owner both seeds of each theme, loop the
    picks into the game.

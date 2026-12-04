@@ -4,6 +4,14 @@ Written the night of 2026-12-03/04 when the owner paused for the day. Start
 here next session in **this folder**
 (`C:\Users\alfre\Desktop\_desktop\_projects\_kid_safe_game`).
 
+**Standing rule (owner, 2026-12-04): mirror all Squire work.** Any Squire
+art, sound or world-building made in the main game
+(`_projects/_diablo_style_claude_generated_game`) must also be copied into the
+kid game (`_projects/_kid_safe_game`, GitHub cursorcanis/kid-friendly-game) in
+the same session, tested there and pushed -- both projects can be worked on
+together. Keep the kid game's own differences (KidSkins always on, original
+monster art deleted, kid-safe names, KidStyle screens) when copying.
+
 **FIRST, before the next overnight render (owner, 2026-12-04):** point the
 watchdog at the Desktop app's port, or close one of the two ComfyUI servers
 first. Comfy Desktop now serves on alea's 127.0.0.1:8001; `kid_music_guard.ps1`,

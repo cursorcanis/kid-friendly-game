@@ -91,7 +91,15 @@ queue is empty, re-submits every job whose mp3 is not yet in
   floor beds; in the main game `ambience_<kind>_kid.ogg`, for the Squire only.
   Review page: https://claude.ai/artifact/CtaiGzzqEudgocTXALEkne
 
-## Still to do (the music item below is DONE)
+## Still to do
+
+0. **The Squire does not turn when walking down-left vs down-right** (owner,
+   2026-12-04): his chosen front picture (4002/n9303) faces straight at the
+   viewer, so ActorSprite's mirror for westward barely changes it. Fix = new
+   art: a Klein edit turning him three-quarters toward the lower right
+   (`_comfyui_generated_assets/_squire/squire_turned_n9801..9803.png` in the main
+   repo, queued for when alea is back), owner picks, then rebuild his FRONT walk
+   and swing (Wan, matte, cut; the back loops stay), in **both** games. (the music item below is DONE)
 
 1. **The music, for BOTH games** (owner, 2026-12-04: "play it in both games for
    the Squire"): loop each picked theme twice -- here as

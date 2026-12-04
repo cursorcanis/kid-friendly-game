@@ -87,7 +87,13 @@ queue is empty, re-submits every job whose mp3 is not yet in
 
 ## Still to do
 
-1. **The music**: all 14 renders are on alea, but alea kept dropping off the
+1. **The music, for BOTH games** (owner, 2026-12-04: "play it in both games for
+   the Squire"): loop each picked theme twice -- here as
+   `resources/audio/music/ambience_<bed>.ogg` (replacing the dark beds), and in
+   the main game as `resources/audio/music/ambience_<bed>_kid.ogg`, which its
+   `AudioView.kid_bed` plays only while the Squire is the hero (`8a2de30` in the main
+   repo, test `test_the_squire_gets_his_floor_theme_only_where_there_is_one`).
+   All 14 renders are on alea, but alea kept dropping off the
    network on 2026-12-04 so they were not yet copied. Copy, review page, loop
    the picks (see above).
 2. Maybe: the world art itself is still the original's dark stone in town and

@@ -93,7 +93,13 @@ queue is empty, re-submits every job whose mp3 is not yet in
 
 ## Still to do
 
-0. **NEXT: the Squire turning fix** (owner, 2026-12-04: he looks the same walking
+0. **DONE 2026-12-05, committed in both games but NOT pushed until the owner
+   approves the clip** (https://claude.ai/artifact/6BRxwpHQatVNEMjnjCGnHN;
+   main `be3f2ec`, kid `7ad7fd1`): new front still n9802, walk and swing span
+   2:26, height 58; filmed with `floor_show.tscn -- --depth 1 --class squire
+   --turns`. On approval: `git push` in both. The notes below are how it was
+   made.
+   **(was) the Squire turning fix** (owner, 2026-12-04: he looks the same walking
    down-left and down-right). Cause: his front picture faced straight out, so
    ActorSprite's westward mirror barely changes it. Fix in progress, **in both
    games** (main repo paths below):

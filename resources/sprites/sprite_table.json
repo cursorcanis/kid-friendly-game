@@ -949,27 +949,27 @@
     "front": {
       "path": "res://resources/sprites/squire_se.png",
       "feet": [
-        21.5,
+        20.5,
         55.2
       ],
-      "source": "_comfyui_generated_assets/_squire_turn/stills/squire_se_seed4002.png",
+      "source": "_comfyui_generated_assets/_squire_turn_se/stills/squire_se_seed4002.png",
       "walk": {
         "path": "res://resources/sprites/squire_se_walk.png",
         "feet": [
-          22.6,
+          21.0,
           55.7
         ],
         "frames": 48,
-        "source": "_comfyui_generated_assets/_squire_turn/squire_se_s4002_n4002_turn"
+        "source": "_comfyui_generated_assets/_squire_turn_se/squire_se_s4002_n4002_turn"
       },
       "attack": {
         "path": "res://resources/sprites/squire_se_attack.png",
         "feet": [
-          33.2,
+          20.9,
           57.8
         ],
         "frames": 25,
-        "source": "_comfyui_generated_assets/_squire_turn/squire_se_s4002_n4002_attack_turn",
+        "source": "_comfyui_generated_assets/_squire_turn_se/squire_se_s4002_n4002_attack_turn",
         "span": [
           2,
           26

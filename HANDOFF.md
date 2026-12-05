@@ -93,6 +93,36 @@ queue is empty, re-submits every job whose mp3 is not yet in
 
 ## Still to do
 
+0a. **IN PROGRESS: the Squire accuracy pass** (owner, 2026-12-05: "the down
+   right and down left are mixed up ... the animation should be more accurate";
+   asked for all four of: sword in his right hand, feet matching the ground, a
+   clearer swing, smoother turning). Committed, NOT pushed (main `59ea1c7`,
+   kid `0815de7`, both suites green):
+   - Directions: n9802 faces down-LEFT (I misread it); mirrored once
+     (`_squire_turn_se`) for the east view. Fixed, filmed, checked against the
+     ground scroll.
+   - Feet: walks take `make_sprite --walk --span 4:39 --loop-heights 0.6`
+     (his clip stood still 13 of 49 frames and two steps cover 0.6 of his
+     height); back walk `--loop-heights 1.07`. `ActorSprite` reads `loop`.
+   - Turning: `ActorSprite.TURN_SLANT` hysteresis; hero faces his target
+     between swings (`EntityView`).
+   - West views: table `front_w`/`back_w`, shown unmirrored. `front_w` = n9802
+     as painted (sword in right hand).
+   **Still to do, needs alea:**
+   1. True down-right still with the sword in his RIGHT hand: Klein tries
+      `_squire/squire_east_n9901..9904.png` (job waits for alea). Show the
+      owner, pick, matte, cut as `front` (no mirror), then Wan walk
+      (`comfy_walk.py queue ... --source <pick> --only squire --views se`).
+   2. Clearer swing: new ATTACK prompt for "squire" in `tools/comfy_walk.py`
+      (overhead chop forward). Render for the east pick AND for the west
+      (`--source _squire/squire_turned_n9802.png`), matte, cut spans by
+      motion, `--view front` / `--view front_w`.
+   3. Optional: a `back_w` (up-left) view so the sword stays in his right
+      hand walking away too.
+   4. Film (`floor_show.tscn -- --depth 1 --class squire --turns`), update
+      https://claude.ai/artifact/6BRxwpHQatVNEMjnjCGnHN, owner approves, mirror
+      into this game, push both.
+
 0. **DONE 2026-12-05, committed in both games but NOT pushed until the owner
    approves the clip** (https://claude.ai/artifact/6BRxwpHQatVNEMjnjCGnHN;
    main `be3f2ec`, kid `7ad7fd1`): new front still n9802, walk and swing span

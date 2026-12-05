@@ -44,9 +44,14 @@ var back_feet: Vector2 = Vector2.ZERO
 var front_walk: Texture2D = null
 var front_walk_feet: Vector2 = Vector2.ZERO
 var front_walk_frames: int = 0
+## Ground one loop covers, in body heights (`LOOP_HEIGHTS` unless the table says).
+## A loop measured off its own feet gets its own figure, or it slides
+## (2026-12-05: the Squire's loop of two short steps covers 0.65).
+var front_walk_loop: float = LOOP_HEIGHTS
 var back_walk: Texture2D = null
 var back_walk_feet: Vector2 = Vector2.ZERO
 var back_walk_frames: int = 0
+var back_walk_loop: float = LOOP_HEIGHTS
 
 ## Attack strips per view: one strike, from rest back to rest, played once per
 ## swing and stretched to fit it (see `pose`). Null when the view has none, and
@@ -68,6 +73,17 @@ var striking: bool = false
 ## standing still has no direction of travel and must not snap back to south-east.
 var mirrored: bool = false
 var away: bool = false
+
+## Separate west-facing art (`front_w` / `back_w` in the table), shown unmirrored
+## when the figure faces west. Null for figures that mirror their east view, which
+## is every figure but the Squire: mirroring moves a sword to the wrong hand
+## (2026-12-05, the owner). Its own `front`/`back` hold the west views.
+var west: ActorSprite = null
+
+## How far a direction must lean sideways, against its up-down share, before
+## the figure turns round, so walking nearly straight up or down does not
+## flicker between the two mirrors.
+const TURN_SLANT: float = 0.35
 
 
 ## The table `tools/make_sprite.py` writes, or an empty one when it is missing.
@@ -93,6 +109,11 @@ static func for_id(id: StringName) -> ActorSprite:
 	if not _read_view(entry, "front", sprite, false):
 		return null
 	var _has_back: bool = _read_view(entry, "back", sprite, true)
+	if entry.has("front_w"):
+		var west_art := ActorSprite.new()
+		if _read_view(entry, "front_w", west_art, false):
+			var _has_west_back: bool = _read_view(entry, "back_w", west_art, true)
+			sprite.west = west_art
 	return sprite
 
 
@@ -145,6 +166,13 @@ static func _read_strip(view: Dictionary, key: String, into: ActorSprite, is_bac
 	if art == null:
 		return
 	var feet_at: Vector2 = raw_feet
+	var raw_loop: Variant = walk.get("loop", LOOP_HEIGHTS)
+	var loop: float = LOOP_HEIGHTS
+	if raw_loop is float:
+		loop = raw_loop
+	elif raw_loop is int:
+		var whole: int = raw_loop
+		loop = float(whole)
 	if key == "attack":
 		if is_back:
 			into.back_attack = art
@@ -158,22 +186,36 @@ static func _read_strip(view: Dictionary, key: String, into: ActorSprite, is_bac
 		into.back_walk = art
 		into.back_walk_feet = feet_at
 		into.back_walk_frames = frames
+		into.back_walk_loop = loop
 	else:
 		into.front_walk = art
 		into.front_walk_feet = feet_at
 		into.front_walk_frames = frames
+		into.front_walk_loop = loop
 
 
 ## Turns the figure towards a screen-space direction of travel. A zero vector
 ## (standing still) keeps the last facing. Purely vertical motion keeps the
-## current mirror, so walking straight up the screen does not flicker.
+## current mirror, and so does nearly vertical motion (`TURN_SLANT`), so walking
+## up or down the screen does not flicker.
 func face(direction: Vector2) -> void:
 	if direction.length_squared() < 0.000001:
 		return
-	if absf(direction.x) > 0.0001:
+	if absf(direction.x) > 0.0001 and absf(direction.x) >= TURN_SLANT * absf(direction.y):
 		mirrored = direction.x < 0.0
 	if absf(direction.y) > 0.0001:
 		away = direction.y < 0.0
+	if west != null:
+		west.mirrored = mirrored
+		west.away = away
+
+
+## The art being shown: the west views when the figure faces west and has them
+## (keeping the east back view for walking away when there is no west one).
+func _view() -> ActorSprite:
+	if west != null and mirrored and (not away or west.back != null or back == null):
+		return west
+	return self
 
 
 func _showing_back() -> bool:
@@ -206,6 +248,9 @@ func _strip_frames() -> int:
 ## to the view being shown. A view with neither, or a figure standing still,
 ## shows its still (`frame` -1).
 func pose(gait: Gait, swing: float = -1.0) -> void:
+	if _view() != self:
+		_view().pose(gait, swing)
+		return
 	frame = -1
 	striking = false
 	if swing >= 0.0 and swing < 1.0 and _attack() != null:
@@ -215,7 +260,7 @@ func pose(gait: Gait, swing: float = -1.0) -> void:
 	if _walk() == null or gait.stride < WALK_SHOWS_AT:
 		return
 	var loop_tiles: float = maxf(1.0, (back_feet if _showing_back() else front_feet).y) \
-		* LOOP_HEIGHTS / PIXELS_PER_TILE
+		* (back_walk_loop if _showing_back() else front_walk_loop) / PIXELS_PER_TILE
 	var n: int = _walk_frames()
 	frame = mini(n - 1, floori(fposmod(gait.distance / loop_tiles, 1.0) * float(n)))
 
@@ -223,11 +268,15 @@ func pose(gait: Gait, swing: float = -1.0) -> void:
 ## True while a painted walk or strike frame is showing. Either carries its own
 ## motion, so the caller leaves out the gait's bob and squash.
 func walking() -> bool:
+	if _view() != self:
+		return _view().walking()
 	return frame >= 0
 
 
 ## The texture to draw for the current facing.
 func texture() -> Texture2D:
+	if _view() != self:
+		return _view().texture()
 	if striking:
 		return _attack()
 	if walking():
@@ -237,6 +286,8 @@ func texture() -> Texture2D:
 
 ## The part of `texture()` to draw: one frame of a walk strip, or all of a still.
 func region() -> Rect2:
+	if _view() != self:
+		return _view().region()
 	var art: Texture2D = texture()
 	var size: Vector2 = art.get_size()
 	if not walking():
@@ -247,6 +298,8 @@ func region() -> Rect2:
 
 ## Where the feet of the current view are, in its own pixels.
 func feet() -> Vector2:
+	if _view() != self:
+		return _view().feet()
 	if striking:
 		return back_attack_feet if _showing_back() else front_attack_feet
 	if walking():
@@ -263,10 +316,12 @@ func offset() -> Vector2:
 ## How far above the ground the figure's head reaches, for placing bars and pips.
 ## Always the still's, so the bars do not ride the loop up and down.
 func height() -> float:
+	if _view() != self:
+		return _view().height()
 	return back_feet.y if _showing_back() else front_feet.y
 
 
 ## The scale to draw with: the mirror on x, and a share of the gait's squash.
 func draw_scale(squash: Vector2) -> Vector2:
 	var s: Vector2 = Vector2.ONE if walking() else Vector2.ONE.lerp(squash, SQUASH_SHARE)
-	return Vector2(-s.x if mirrored else s.x, s.y)
+	return Vector2(-s.x if mirrored and _view() == self else s.x, s.y)

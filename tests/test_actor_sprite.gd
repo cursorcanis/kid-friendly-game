@@ -358,3 +358,53 @@ func test_castle_decor_lines_the_walls_and_mountains_have_crags() -> void:
 	for kind: Level.Kind in [Level.Kind.CASTLE, Level.Kind.MOUNTAIN]:
 		assert_not_null(TileAtlas.load_ground(Level.ground_for(kind)), "%d has no ground" % kind)
 	assert_not_null(TileAtlas.load_ground(Level.wall_for(Level.Kind.CASTLE)), "the castle has no wall sheet")
+
+
+# --- 2026-12-05: the Squire's accuracy pass ----------------------------------
+
+## A loop measured at less ground than the default steps faster for the same
+## distance, so its feet keep pace with the floor instead of sliding.
+func test_a_measured_loop_length_sets_the_pace() -> void:
+	var sprite: ActorSprite = _looping()
+	sprite.front_walk_loop = 0.5
+	var loop: float = sprite.front_feet.y * 0.5 / ActorSprite.PIXELS_PER_TILE
+	sprite.pose(_gait_at(loop * 0.6, 1.0))
+	assert_eq(sprite.frame, 2, "the measured loop, not LOOP_HEIGHTS, sets the frame")
+
+
+## Separate west art is shown as painted, never mirrored, so a sword stays in the
+## hand it was painted in; walking east still shows the east view.
+func test_west_art_is_shown_unmirrored() -> void:
+	var sprite := ActorSprite.new()
+	sprite.front = PlaceholderTexture2D.new()
+	sprite.front_feet = Vector2(10.0, 40.0)
+	var west := ActorSprite.new()
+	west.front = PlaceholderTexture2D.new()
+	west.front_feet = Vector2(14.0, 40.0)
+	sprite.west = west
+	sprite.face(Vector2(-1.0, 0.5))
+	assert_eq(sprite.texture(), west.front)
+	assert_eq(sprite.feet(), west.front_feet)
+	assert_gt(sprite.draw_scale(Vector2.ONE).x, 0.0, "west art is not mirrored")
+	sprite.face(Vector2(1.0, 0.5))
+	assert_eq(sprite.texture(), sprite.front)
+	assert_gt(sprite.draw_scale(Vector2.ONE).x, 0.0)
+
+
+## Without west art a figure keeps mirroring, as every figure always has.
+func test_no_west_art_still_mirrors() -> void:
+	var sprite := ActorSprite.new()
+	sprite.front = PlaceholderTexture2D.new()
+	sprite.face(Vector2(-1.0, 0.5))
+	assert_lt(sprite.draw_scale(Vector2.ONE).x, 0.0)
+
+
+## Walking nearly straight down the screen with a little sideways wobble must
+## not flip the figure back and forth.
+func test_nearly_vertical_motion_does_not_flicker() -> void:
+	var sprite := ActorSprite.new()
+	sprite.face(Vector2(1.0, 0.5))
+	sprite.face(Vector2(-0.1, 1.0))
+	assert_false(sprite.mirrored, "a slight lean left while walking down keeps the facing")
+	sprite.face(Vector2(-1.0, 0.5))
+	assert_true(sprite.mirrored, "a real turn still turns")

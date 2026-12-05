@@ -376,6 +376,11 @@ def cut_walk(frames_dir, height, ground_chroma=None, span=None, specks=0.005, wi
 
 # The strips a view can carry beside its still, in the order the .tres lists them.
 ANIMATIONS = ("walk", "attack")
+# front/back are the south-east and north-east views, mirrored for the west;
+# front_w/back_w are optional unmirrored west views (2026-12-05, the Squire:
+# a mirror puts his sword in the wrong hand).
+VIEWS = ("front", "back", "front_w", "back_w")
+SUFFIX = {"front": "se", "back": "ne", "front_w": "sw", "back_w": "nw"}
 
 
 def write_tres(table):
@@ -384,12 +389,13 @@ def write_tres(table):
         for key in ANIMATIONS:
             if key in v:
                 w = v[key]
-                text += ', "%s": {"feet": Vector2(%s, %s), "frames": %d, "path": "%s"}' % (
-                    key, w["feet"][0], w["feet"][1], w["frames"], w["path"])
+                loop = ', "loop": %s' % w["loop"] if "loop" in w else ""
+                text += ', "%s": {"feet": Vector2(%s, %s), "frames": %d%s, "path": "%s"}' % (
+                    key, w["feet"][0], w["feet"][1], w["frames"], loop, w["path"])
         return "{" + text + "}"
     lines = []
     for sid, entry in table.items():
-        views = ", ".join('"%s": %s' % (k, view(entry[k])) for k in ("front", "back") if k in entry)
+        views = ", ".join('"%s": %s' % (k, view(entry[k])) for k in VIEWS if k in entry)
         lines.append('&"%s": {%s}' % (sid, views))
     with open(TABLE, "w") as f:
         f.write('[gd_resource type="Resource" script_class="SpriteTable" format=3]\n\n')
@@ -403,7 +409,10 @@ def main():
     ap.add_argument("source")
     ap.add_argument("id")
     ap.add_argument("height", type=int)
-    ap.add_argument("--view", choices=("front", "back"), default="front")
+    ap.add_argument("--view", choices=VIEWS, default="front")
+    ap.add_argument("--loop-heights", type=float, metavar="H",
+                    help="with --walk, the ground one loop covers in body heights, measured off the "
+                         "clip's own feet (default: the game's LOOP_HEIGHTS, 1.0)")
     ap.add_argument("--preview")
     ap.add_argument("--feet", help="override the anchor, X,Y in sprite pixels")
     ap.add_argument("--walk", metavar="FRAMES_DIR",
@@ -443,7 +452,7 @@ def main():
         cut = cut.crop(cut.getchannel("A").getbbox())
     sprite = cut.resize((max(1, round(cut.width * args.height / cut.height)), args.height), Image.LANCZOS)
     os.makedirs(SPRITES, exist_ok=True)
-    name = "%s_%s.png" % (args.id, "se" if args.view == "front" else "ne")
+    name = "%s_%s.png" % (args.id, SUFFIX[args.view])
     sprite.save(os.path.join(SPRITES, name))
 
     table = {}
@@ -476,17 +485,21 @@ def add_walk(args):
         raise SystemExit("%s has no %s still yet; make that first" % (args.id, args.view))
     key, frames_dir = ("attack", args.attack) if args.attack else ("walk", args.walk)
     span = None
-    if key == "attack":
-        if not args.span:
-            raise SystemExit("--attack needs --span FIRST:LAST")
+    if key == "attack" and not args.span:
+        raise SystemExit("--attack needs --span FIRST:LAST")
+    if args.span:
+        # With --walk, the frames that are actually walking: a clip that stands
+        # still at either end makes the figure glide (2026-12-05).
         span = tuple(int(v) for v in args.span.split(":"))
     strip, frames, feet = cut_walk(frames_dir, args.height, args.ground_chroma, span, args.specks, args.wisp)
-    name = "%s_%s_%s.png" % (args.id, "se" if args.view == "front" else "ne", key)
+    name = "%s_%s_%s.png" % (args.id, SUFFIX[args.view], key)
     strip.save(os.path.join(SPRITES, name))
     entry[key] = {"path": "res://resources/sprites/" + name, "feet": list(feet), "frames": frames,
                   "source": os.path.relpath(os.path.abspath(frames_dir), ROOT).replace(os.sep, "/")}
     if span:
         entry[key]["span"] = list(span)
+    if key == "walk" and args.loop_heights:
+        entry[key]["loop"] = args.loop_heights
     if args.wisp:
         entry[key]["wisp"] = True
     if args.specks != 0.005:

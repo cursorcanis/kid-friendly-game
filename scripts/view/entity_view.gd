@@ -546,6 +546,10 @@ func _draw_player() -> void:
 		var swing: float = _swing.progress(_world.tick, _alpha)
 		if swing >= 0.0 and _swing.toward != Vector2.ZERO:
 			facing = _swing.toward
+		elif facing.length_squared() < 0.000001 and _world.current_target() != null:
+			# Standing at a target between swings: turn to it, so the next swing
+			# does not start facing the way he last walked (2026-12-05).
+			facing = _aim_at(_world.current_target())
 		EntityView.paint_sprite(self, _hero_sprite, ground, gait, facing,
 			_flash_tint(_tinted(Color.WHITE, _world.player), _world.player, HURT_FLASH), swing)
 		_record(_hero_sprite, ground, gait, facing, swing, SilhouetteView.HERO_OUTLINE)

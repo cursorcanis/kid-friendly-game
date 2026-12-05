@@ -50,6 +50,7 @@ func _ready() -> void:
 	walker.shots = args.has("--shots")
 	walker.deaths = args.has("--deaths")
 	walker.stay = args.has("--behind-tree")
+	walker.turns = args.has("--turns")
 	get_tree().root.add_child.call_deferred(walker)
 	GameStart.request(world, true)
 	get_tree().change_scene_to_file.call_deferred("res://scenes/main.tscn")
@@ -93,6 +94,14 @@ class Walker extends Node:
 	## dropped, so a movie shows bodies falling and their dust (2026-11-28).
 	var deaths: bool = false
 	var stay: bool = false
+	## `--turns` (2026-12-05): walk a square twice -- down-right, down-left,
+	## up-left, up-right on screen -- then fight, so one movie shows a hero
+	## facing every way (the Squire looked the same going down-left and
+	## down-right until his front view was turned).
+	var turns: bool = false
+	var _leg: int = 0
+	var _corner: Vector2i = Vector2i.ZERO
+	const LEGS: Array[Vector2i] = [Vector2i(4, 0), Vector2i(0, 4), Vector2i(-4, 0), Vector2i(0, -4)]
 	var _side: int = 0
 	var _ticks: int = 0
 	const TYPES: Array[Damage.Type] = [Damage.Type.PHYSICAL, Damage.Type.FIRE, Damage.Type.COLD,
@@ -113,6 +122,10 @@ class Walker extends Node:
 			_fire()
 		if deaths and _ticks % 120 == 60:
 			_drop_one()
+		if turns and _leg < LEGS.size() * 2 and _walk_square():
+			return
+		if turns:
+			fight = true
 		if fight:
 			world.player.attack.min_damage = 150
 			world.player.attack.max_damage = 220
@@ -129,6 +142,19 @@ class Walker extends Node:
 			return    # stand still, so the camera holds and frames line up
 		if world.player.remaining_path().is_empty():
 			var _ok: bool = world.request_move(world.level.exit)
+
+	## One leg of the square at a time; true while there is still one to walk.
+	func _walk_square() -> bool:
+		if not world.player.remaining_path().is_empty():
+			return true
+		if _leg == 0 and _corner == Vector2i.ZERO:
+			_corner = Vector2i(world.player.pos.round())
+		while _leg < LEGS.size() * 2:
+			_corner += LEGS[_leg % LEGS.size()]
+			_leg += 1
+			if world.request_move(_corner):
+				return true
+		return false
 
 	func _fire() -> void:
 		var view: EntityView = get_tree().current_scene.get_node_or_null("EntityView") as EntityView

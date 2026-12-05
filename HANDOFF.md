@@ -1,6 +1,6 @@
 # Handoff: The Squire's Adventure (kid-safe copy)
 
-Written the night of 2026-12-03/04 when the owner paused for the day. Start
+Written the night of 2026-12-03/04; updated 2026-12-05 (start at "Still to do", item 0). Start
 here next session in **this folder**
 (`C:\Users\alfre\Desktop\_desktop\_projects\_kid_safe_game`).
 
@@ -93,13 +93,41 @@ queue is empty, re-submits every job whose mp3 is not yet in
 
 ## Still to do
 
-0. **The Squire does not turn when walking down-left vs down-right** (owner,
-   2026-12-04): his chosen front picture (4002/n9303) faces straight at the
-   viewer, so ActorSprite's mirror for westward barely changes it. Fix = new
-   art: a Klein edit turning him three-quarters toward the lower right
-   (`_comfyui_generated_assets/_squire/squire_turned_n9801..9803.png` in the main
-   repo, queued for when alea is back), owner picks, then rebuild his FRONT walk
-   and swing (Wan, matte, cut; the back loops stay), in **both** games. (the music item below is DONE)
+0. **NEXT: the Squire turning fix** (owner, 2026-12-04: he looks the same walking
+   down-left and down-right). Cause: his front picture faced straight out, so
+   ActorSprite's westward mirror barely changes it. Fix in progress, **in both
+   games** (main repo paths below):
+   - New front still: Klein edit **n9802** of 4002/n9303, turned three-quarters to
+     the lower right. I picked it (9801 barely turns the body, 9803 still faces
+     out); the owner can still overrule -- page
+     https://claude.ai/artifact/C1jPBCDxsNenquuhWfm1mD. It is staged as
+     `_comfyui_generated_assets/squire_se_seed4002.png`; the old one is backed up
+     as `_squire/squire_se_seed4002_facing_out.png`.
+   - Wan clips on alea (Comfy Desktop, 127.0.0.1:8001, the only server running):
+     **walk done** (49 frames). The **swing** (prompt 4fd7b7a9-...) was still
+     rendering at hand-off and writes into the SAME folder,
+     `output/walk/squire_se_s4002_n4002_turn`, as f_00050..f_00082.
+     Manifest: `_comfyui_generated_assets/_squire_turn/manifest.json`.
+   - A background job in the 2026-12-05 session (may have been cut off) was to:
+     move frames 50+ into `output/walk/squire_se_s4002_n4002_attack_turn`
+     (renumbered f_00001..), POST /free, matte the still
+     (`matte_stills.py --gpu matte\turn squire_se_seed4002.png`) and both clips
+     (`matte_job.py turn.txt`, lines `squire_se_s4002_n4002_turn 49` /
+     `squire_se_s4002_n4002_attack_turn 33`) in `C:\Users\Alfredo\birefnet_job`,
+     then copy frames (as fNNN.png) + `matte/` into
+     `_comfyui_generated_assets/_squire_turn/<job>/` and the still matte into
+     `_squire_turn/stills/`. **Check what got done before redoing anything.**
+   - Then cut (Windows `python.exe`, height **58** like now):
+     `make_sprite.py _squire_turn/stills/squire_se_seed4002.png squire 58 --view front --matted`,
+     then `--walk _squire_turn/squire_se_s4002_n4002_turn`, then
+     `--attack _squire_turn/squire_se_s4002_n4002_attack_turn --span A:B` (span
+     from the per-frame mean difference from frame 0; see ART_PIPELINE.md).
+     Re-cut `portrait_squire` from the new still too only if it looks better.
+     The back (`squire_ne*`) stays.
+   - Rescan, test, film him walking SE/SW and swinging
+     (`floor_show.tscn -- --class squire`), show the owner, then copy the four
+     `squire_se*` PNGs + `sprite_table.json/.tres` entries into **this** game,
+     rescan, test (597) and push both repos.
 
 1. **The music, for BOTH games** (owner, 2026-12-04: "play it in both games for
    the Squire"): loop each picked theme twice -- here as

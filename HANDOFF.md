@@ -93,6 +93,18 @@ queue is empty, re-submits every job whose mp3 is not yet in
 
 ## Still to do
 
+**START HERE (paused the night of 2026-12-05):** item 0a below. At pause,
+alea had just come back online and the background job was about to render the
+four down-right tries (`_squire/squire_east_n9901..9904.png` in the main repo).
+First check which of them exist; if the job died with the session, re-run it
+(the prompt is in the main repo's `tools/comfy_back_view.py` call recorded in
+this session: "Turn this exact boy so his whole body faces the lower-right ...
+He holds the wooden toy sword upright in his RIGHT hand, which is on the LEFT
+side of the image ...", source `_squire/squire_se_seed4002_facing_out.png`,
+`--seed 4002 --noise 9901..9904 --host http://127.0.0.1:8001`). Check only
+Comfy Desktop (8001) is running on alea first. Nothing is pushed yet: both
+repos hold the accuracy-pass commits locally.
+
 0a. **IN PROGRESS: the Squire accuracy pass** (owner, 2026-12-05: "the down
    right and down left are mixed up ... the animation should be more accurate";
    asked for all four of: sword in his right hand, feet matching the ground, a

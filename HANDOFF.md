@@ -93,19 +93,35 @@ queue is empty, re-submits every job whose mp3 is not yet in
 
 ## Still to do
 
-**START HERE (paused the night of 2026-12-05):** item 0a below. At pause,
-alea had just come back online and the background job was about to render the
-four down-right tries (`_squire/squire_east_n9901..9904.png` in the main repo).
-First check which of them exist; if the job died with the session, re-run it
-(the prompt is in the main repo's `tools/comfy_back_view.py` call recorded in
-this session: "Turn this exact boy so his whole body faces the lower-right ...
-He holds the wooden toy sword upright in his RIGHT hand, which is on the LEFT
-side of the image ...", source `_squire/squire_se_seed4002_facing_out.png`,
-`--seed 4002 --noise 9901..9904 --host http://127.0.0.1:8001`). Check only
-Comfy Desktop (8001) is running on alea first. Nothing is pushed yet: both
-repos hold the accuracy-pass commits locally.
+**START HERE (written 2026-12-07):** the Squire accuracy pass is DONE in both
+games and waiting only on the owner's OK to push.
 
-0a. **IN PROGRESS: the Squire accuracy pass** (owner, 2026-12-05: "the down
+- Clip for the owner: https://claude.ai/artifact/6BRxwpHQatVNEMjnjCGnHN
+  (walks a square twice, then fights; every direction checked against the
+  ground scroll). Down-right picks page: https://claude.ai/artifact/8Sw4cu1dMeA5HCCX3dMdVe
+- **Committed, NOT pushed.** Main repo: `ff129ee`, `59ea1c7`, `b73b806`,
+  `8cba4d2`, `481ea0c`. Kid repo: `90872b7`, `0815de7`, `87e02fe`, `5ee995b`,
+  `5ecce99` (plus this handoff). Suites green: main 620, kid 601.
+  **First thing: ask the owner "push?"** -- on yes, `git push` in both repos.
+- What it is now: down-right = owner's pick **9903** (Klein, sword in his right
+  hand; `_comfyui_generated_assets/_squire_accuracy/stills/squire_east_n9903.png`),
+  walk span 0:45 loop 1.1, swing span 2:27. Down-left = `front_w`, n9802 as
+  painted (no mirror), walk span 4:39 loop 0.6, NEW overhead-chop swing span 0:26.
+  Back views unchanged (walk loop 1.07). Turn hysteresis + face target between
+  swings. All in `_squire_accuracy/` and `_squire_turn/` in the main repo.
+- Possible follow-ups the owner may ask for: the down-right swing twists his
+  body round (offered a re-render); a `back_w` up-left view so the sword stays
+  in his right hand walking away too (needs a Klein edit of the back still).
+- **alea state:** Comfy Desktop got stuck after its 2026-12-06 package update
+  (window open, server never started). With the owner's OK I closed it and
+  started the headless `game_comfyui.bat` on 127.0.0.1:8000 (tunnel
+  `-L 8001:127.0.0.1:8000`). That server is still running, idle. Before
+  reopening Comfy Desktop, stop it -- never run both.
+- This machine's WSL is capped at 12 GB (`C:\Users\alfre\.wslconfig`); a
+  background job was reaped for low memory on 2026-12-06 while other Claude
+  sessions ran heavy Python. Keep long waits short or in the foreground.
+
+0a. **(DONE, see START HERE) the Squire accuracy pass** (owner, 2026-12-05: "the down
    right and down left are mixed up ... the animation should be more accurate";
    asked for all four of: sword in his right hand, feet matching the ground, a
    clearer swing, smoother turning). Committed, NOT pushed (main `59ea1c7`,

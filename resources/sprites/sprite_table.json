@@ -984,31 +984,35 @@
     "back": {
       "path": "res://resources/sprites/squire_ne.png",
       "feet": [
-        17.0,
+        18.5,
         55.2
       ],
-      "source": "_comfyui_generated_assets/_squire/matte/squire_ne_seed4002.png",
+      "source": "_comfyui_generated_assets/_squire_back_hands/matte/squire_back_upright_n9902m.png",
       "walk": {
         "path": "res://resources/sprites/squire_ne_walk.png",
         "feet": [
-          19.1,
+          19.3,
           56.2
         ],
         "frames": 48,
-        "source": "_comfyui_generated_assets/_squire_anim/squire_ne_s4002_n4002_walk",
-        "loop": 1.07
+        "source": "_comfyui_generated_assets/_squire_back_hands/squire_ne_s4002_n4002_upright",
+        "span": [
+          0,
+          47
+        ],
+        "loop": 0.5
       },
       "attack": {
         "path": "res://resources/sprites/squire_ne_attack.png",
         "feet": [
-          26.4,
-          58.8
+          28.5,
+          65.4
         ],
-        "frames": 27,
-        "source": "_comfyui_generated_assets/_squire_anim/squire_ne_s4002_n4002_attack",
+        "frames": 24,
+        "source": "_comfyui_generated_assets/_squire_back_hands/squire_ne_s4002_n4002_attack_upright",
         "span": [
           1,
-          27
+          24
         ]
       }
     },
@@ -1044,6 +1048,41 @@
         "span": [
           0,
           26
+        ]
+      }
+    },
+    "back_w": {
+      "path": "res://resources/sprites/squire_nw.png",
+      "feet": [
+        20.5,
+        55.2
+      ],
+      "source": "_comfyui_generated_assets/_squire_back_hands/matte/squire_back_upleft_n9902m.png",
+      "walk": {
+        "path": "res://resources/sprites/squire_nw_walk.png",
+        "feet": [
+          21.2,
+          55.5
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_squire_back_hands/squire_ne_s4002_n4002_upleft",
+        "span": [
+          0,
+          47
+        ],
+        "loop": 0.45
+      },
+      "attack": {
+        "path": "res://resources/sprites/squire_nw_attack.png",
+        "feet": [
+          24.3,
+          62.8
+        ],
+        "frames": 22,
+        "source": "_comfyui_generated_assets/_squire_back_hands/squire_ne_s4002_n4002_attack_upleft",
+        "span": [
+          2,
+          23
         ]
       }
     }

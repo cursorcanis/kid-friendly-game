@@ -109,6 +109,10 @@ games and waiting only on the owner's OK to push.
   painted (no mirror), walk span 4:39 loop 0.6, NEW overhead-chop swing span 0:26.
   Back views unchanged (walk loop 1.07). Turn hysteresis + face target between
   swings. All in `_squire_accuracy/` and `_squire_turn/` in the main repo.
+- **2026-12-07: walk-away views DONE** (main `07035a0`, kid `7653e9e`, not pushed;
+  suites 620 / 601): the old back view held the sword in his LEFT hand. New
+  `back` (up-right) and `back_w` (up-left), all in main `_squire_back_hands/`.
+  Clip on the same page updated. Push both with the rest on the owner's OK.
 - Possible follow-ups the owner may ask for: the down-right swing twists his
   body round (offered a re-render); a `back_w` up-left view so the sword stays
   in his right hand walking away too (needs a Klein edit of the back still).

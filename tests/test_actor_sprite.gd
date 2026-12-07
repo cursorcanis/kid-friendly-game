@@ -408,3 +408,34 @@ func test_nearly_vertical_motion_does_not_flicker() -> void:
 	assert_false(sprite.mirrored, "a slight lean left while walking down keeps the facing")
 	sprite.face(Vector2(-1.0, 0.5))
 	assert_true(sprite.mirrored, "a real turn still turns")
+
+
+## Walking straight down the screen shows the camera-facing art, unmirrored,
+## whichever diagonal the figure faced before; a diagonal goes back to the
+## diagonal views (2026-12-07, the owner: the Squire walked down at an angle).
+func test_straight_down_faces_the_camera() -> void:
+	var sprite := ActorSprite.new()
+	sprite.front = PlaceholderTexture2D.new()
+	var south := ActorSprite.new()
+	south.front = PlaceholderTexture2D.new()
+	south.front_feet = Vector2(12.0, 40.0)
+	sprite.south = south
+	sprite.face(Vector2(-1.0, 0.5))
+	sprite.face(Vector2(0.0, 1.0))
+	assert_eq(sprite.texture(), south.front)
+	assert_eq(sprite.feet(), south.front_feet)
+	assert_gt(sprite.draw_scale(Vector2.ONE).x, 0.0, "the camera-facing art is not mirrored")
+	sprite.face(Vector2.ZERO)
+	assert_eq(sprite.texture(), south.front, "standing still keeps facing the camera")
+	sprite.face(Vector2(1.0, 0.5))
+	assert_eq(sprite.texture(), sprite.front, "an iso diagonal is not straight down")
+	sprite.face(Vector2(0.0, -1.0))
+	assert_ne(sprite.texture(), south.front, "straight up is not straight down")
+
+
+## Without camera-facing art, straight down keeps the diagonal view as before.
+func test_no_south_art_keeps_the_diagonal() -> void:
+	var sprite := ActorSprite.new()
+	sprite.front = PlaceholderTexture2D.new()
+	sprite.face(Vector2(0.0, 1.0))
+	assert_eq(sprite.texture(), sprite.front)

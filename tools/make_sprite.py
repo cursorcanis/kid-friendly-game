@@ -379,8 +379,10 @@ ANIMATIONS = ("walk", "attack")
 # front/back are the south-east and north-east views, mirrored for the west;
 # front_w/back_w are optional unmirrored west views (2026-12-05, the Squire:
 # a mirror puts his sword in the wrong hand).
-VIEWS = ("front", "back", "front_w", "back_w")
-SUFFIX = {"front": "se", "back": "ne", "front_w": "sw", "back_w": "nw"}
+# front_s is an optional view facing the camera, for walking straight down the
+# screen (2026-12-07, the Squire: the diagonals looked wrong heading straight down).
+VIEWS = ("front", "back", "front_w", "back_w", "front_s")
+SUFFIX = {"front": "se", "back": "ne", "front_w": "sw", "back_w": "nw", "front_s": "s"}
 
 
 def write_tres(table):

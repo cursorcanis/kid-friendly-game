@@ -101,7 +101,10 @@ class Walker extends Node:
 	var turns: bool = false
 	var _leg: int = 0
 	var _corner: Vector2i = Vector2i.ZERO
-	const LEGS: Array[Vector2i] = [Vector2i(4, 0), Vector2i(0, 4), Vector2i(-4, 0), Vector2i(0, -4)]
+	# The square walks the four diagonals; the last two legs go straight down the
+	# screen and back up (a tile diagonal), for the camera-facing view.
+	const LEGS: Array[Vector2i] = [Vector2i(4, 0), Vector2i(0, 4), Vector2i(-4, 0), Vector2i(0, -4),
+		Vector2i(3, 3), Vector2i(-3, -3)]
 	var _side: int = 0
 	var _ticks: int = 0
 	const TYPES: Array[Damage.Type] = [Damage.Type.PHYSICAL, Damage.Type.FIRE, Damage.Type.COLD,

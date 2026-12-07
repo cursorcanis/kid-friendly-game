@@ -1000,7 +1000,7 @@
           0,
           47
         ],
-        "loop": 0.5
+        "loop": 1.1
       },
       "attack": {
         "path": "res://resources/sprites/squire_ne_attack.png",
@@ -1070,7 +1070,7 @@
           0,
           47
         ],
-        "loop": 0.45
+        "loop": 1.1
       },
       "attack": {
         "path": "res://resources/sprites/squire_nw_attack.png",
@@ -1083,6 +1083,41 @@
         "span": [
           2,
           23
+        ]
+      }
+    },
+    "front_s": {
+      "path": "res://resources/sprites/squire_s.png",
+      "feet": [
+        20.0,
+        55.2
+      ],
+      "source": "_comfyui_generated_assets/_squire/matte/squire_se_seed4002.png",
+      "walk": {
+        "path": "res://resources/sprites/squire_s_walk.png",
+        "feet": [
+          21.8,
+          55.9
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_squire_anim/squire_se_s4002_n4002_walk",
+        "span": [
+          0,
+          47
+        ],
+        "loop": 1.1
+      },
+      "attack": {
+        "path": "res://resources/sprites/squire_s_attack.png",
+        "feet": [
+          30.5,
+          55.1
+        ],
+        "frames": 25,
+        "source": "_comfyui_generated_assets/_squire_anim/squire_se_s4002_n4002_attack",
+        "span": [
+          2,
+          26
         ]
       }
     }

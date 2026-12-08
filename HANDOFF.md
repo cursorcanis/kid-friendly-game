@@ -109,6 +109,16 @@ games and waiting only on the owner's OK to push.
   painted (no mirror), walk span 4:39 loop 0.6, NEW overhead-chop swing span 0:26.
   Back views unchanged (walk loop 1.07). Turn hysteresis + face target between
   swings. All in `_squire_accuracy/` and `_squire_turn/` in the main repo.
+- **2026-12-08 (latest): walk-away views redone** (main `5edca57`, kid `3de56c0`):
+  the owner said up-left and up-right faced the wrong way. Now true half-turns:
+  up-left `diag_upleft_n9924` (shield nearest us, sword far side), up-right the
+  mirror of `turn180_upleft_n9911` (sword nearest us); loops 1.1 / 3.3 (the
+  up-right clip has six steps). Also 2026-12-07: camera-facing `front_s` view for
+  straight down, walk-away pace fixed (main `2ee5133`, kid `57098c9`). Suites
+  622 / 603. Clip page updated. **Still NOT pushed -- ask the owner.**
+  Open offers: a straight-up view; a web version of the kid game for AWS
+  (estimated $0-2 a month vs ~$30-40 streaming a cloud PC).
+  alea: my headless ComfyUI on 8000 (restarted 2026-12-08), Desktop closed.
 - **2026-12-07: walk-away views DONE** (main `07035a0`, kid `7653e9e`, not pushed;
   suites 620 / 601): the old back view held the sword in his LEFT hand. New
   `back` (up-right) and `back_w` (up-left), all in main `_squire_back_hands/`.

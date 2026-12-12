@@ -439,3 +439,20 @@ func test_no_south_art_keeps_the_diagonal() -> void:
 	sprite.front = PlaceholderTexture2D.new()
 	sprite.face(Vector2(0.0, 1.0))
 	assert_eq(sprite.texture(), sprite.front)
+
+
+## Walking straight up the screen shows the art facing straight away, unmirrored;
+## a diagonal goes back to the diagonal back views.
+func test_straight_up_faces_away() -> void:
+	var sprite := ActorSprite.new()
+	sprite.front = PlaceholderTexture2D.new()
+	sprite.back = PlaceholderTexture2D.new()
+	var north := ActorSprite.new()
+	north.front = PlaceholderTexture2D.new()
+	sprite.north = north
+	sprite.face(Vector2(-1.0, -0.5))
+	sprite.face(Vector2(0.0, -1.0))
+	assert_eq(sprite.texture(), north.front)
+	assert_gt(sprite.draw_scale(Vector2.ONE).x, 0.0, "the straight-away art is not mirrored")
+	sprite.face(Vector2(1.0, -0.5))
+	assert_eq(sprite.texture(), sprite.back, "an iso diagonal is not straight up")

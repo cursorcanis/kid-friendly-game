@@ -1120,6 +1120,41 @@
           26
         ]
       }
+    },
+    "back_n": {
+      "path": "res://resources/sprites/squire_n.png",
+      "feet": [
+        20.5,
+        55.2
+      ],
+      "source": "_comfyui_generated_assets/_squire_back_hands/matte/squire_back_upleft_n9902m.png",
+      "walk": {
+        "path": "res://resources/sprites/squire_n_walk.png",
+        "feet": [
+          21.2,
+          55.5
+        ],
+        "frames": 48,
+        "source": "_comfyui_generated_assets/_squire_back_hands/squire_ne_s4002_n4002_upleft",
+        "span": [
+          0,
+          47
+        ],
+        "loop": 1.1
+      },
+      "attack": {
+        "path": "res://resources/sprites/squire_n_attack.png",
+        "feet": [
+          24.3,
+          62.8
+        ],
+        "frames": 22,
+        "source": "_comfyui_generated_assets/_squire_back_hands/squire_ne_s4002_n4002_attack_upleft",
+        "span": [
+          2,
+          23
+        ]
+      }
     }
   },
   "town_portal": {

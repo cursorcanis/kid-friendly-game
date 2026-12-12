@@ -84,14 +84,17 @@ var west: ActorSprite = null
 ## figure walks straight down the screen. Null for every figure but the Squire,
 ## whose diagonal views read as walking at an angle there (2026-12-07, the owner).
 var south: ActorSprite = null
-## True while the last direction of travel was within `SOUTH_SLANT` of straight
+## True while the last direction of travel was within `STRAIGHT_SLANT` of straight
 ## down. Kept between frames like the other facings.
 var facing_south: bool = false
+## Art facing straight away (`back_n`), the same for walking straight up.
+var north: ActorSprite = null
+var facing_north: bool = false
 
-## How far a downward direction may lean sideways, against its downward share,
-## and still count as straight down. An iso diagonal leans 2 : 1, a move down a
-## tile diagonal 0 : 1, so anything under 1 separates them with room either side.
-const SOUTH_SLANT: float = 0.6
+## How far an up or down direction may lean sideways, against its up-down share,
+## and still count as straight. An iso diagonal leans 2 : 1, a move along a tile
+## diagonal 0 : 1, so anything under 1 separates them with room either side.
+const STRAIGHT_SLANT: float = 0.6
 
 ## How far a direction must lean sideways, against its up-down share, before
 ## the figure turns round, so walking nearly straight up or down does not
@@ -131,6 +134,10 @@ static func for_id(id: StringName) -> ActorSprite:
 		var south_art := ActorSprite.new()
 		if _read_view(entry, "front_s", south_art, false):
 			sprite.south = south_art
+	if entry.has("back_n"):
+		var north_art := ActorSprite.new()
+		if _read_view(entry, "back_n", north_art, false):
+			sprite.north = north_art
 	return sprite
 
 
@@ -222,7 +229,8 @@ func face(direction: Vector2) -> void:
 		mirrored = direction.x < 0.0
 	if absf(direction.y) > 0.0001:
 		away = direction.y < 0.0
-	facing_south = direction.y > 0.0 and absf(direction.x) < SOUTH_SLANT * direction.y
+	facing_south = direction.y > 0.0 and absf(direction.x) < STRAIGHT_SLANT * direction.y
+	facing_north = direction.y < 0.0 and absf(direction.x) < STRAIGHT_SLANT * -direction.y
 	if west != null:
 		west.mirrored = mirrored
 		west.away = away
@@ -234,6 +242,8 @@ func face(direction: Vector2) -> void:
 func _view() -> ActorSprite:
 	if south != null and facing_south:
 		return south
+	if north != null and facing_north:
+		return north
 	if west != null and mirrored and (not away or west.back != null or back == null):
 		return west
 	return self

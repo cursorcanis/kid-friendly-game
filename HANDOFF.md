@@ -109,7 +109,11 @@ games and waiting only on the owner's OK to push.
   painted (no mirror), walk span 4:39 loop 0.6, NEW overhead-chop swing span 0:26.
   Back views unchanged (walk loop 1.07). Turn hysteresis + face target between
   swings. All in `_squire_accuracy/` and `_squire_turn/` in the main repo.
-- **2026-12-08 (latest): walk-away views redone** (main `5edca57`, kid `3de56c0`):
+- **2026-12-12 (latest): straight-up view added** (main `128f43f`, kid `ae41e45`,
+  suites 623 / 604): optional `back_n` (like `front_s`), the first walk-away still
+  `squire_back_upleft_n9902m`. All eight walking directions now have their own
+  view. Clip page updated. **Still NOT pushed -- ask the owner.**
+- **2026-12-08: walk-away views redone** (main `5edca57`, kid `3de56c0`):
   the owner said up-left and up-right faced the wrong way. Now true half-turns:
   up-left `diag_upleft_n9924` (shield nearest us, sword far side), up-right the
   mirror of `turn180_upleft_n9911` (sword nearest us); loops 1.1 / 3.3 (the

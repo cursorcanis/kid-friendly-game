@@ -91,8 +91,12 @@ ATTACK = {
                "then draws back into the same ready stance",
     "emberwright": "The sorceress thrusts one hand forward and a burst of fire flares from her palm, the "
                    "staff glowing, then she draws the hand back to where it started",
-    "squire": "The young boy swings his wooden toy sword in one big playful overhead bonk, bringing it "
-              "down in front of him, then raises it back to where it started, the bin-lid shield held up",
+    # 2026-12-05, the owner: a clearer swing at the enemy. The first prompt came
+    # out as a sideways sweep; this one spells out up, forward and down.
+    "squire": "The young boy lifts his wooden toy sword high above his head, then chops it straight down "
+              "in front of him in the direction he is facing, in one big clear bonk, as if tapping a "
+              "monster standing just in front of him, then brings the sword back up to where it started; "
+              "the bin-lid shield stays raised on his other arm and his feet stay planted",
     # The Squire's kid-safe stand-ins (2026-12-03): each does its monster's
     # attack in a friendly way, and returns to its still.
     "kid_husk_shambler": "The little goblin raises its knobbly wooden club and bonks it down once in front of "
@@ -238,6 +242,18 @@ SWEEP = {
 }
 
 
+# Swings seen from behind. The plain ATTACK chop, filmed from behind, made the
+# Squire turn and twist his whole body into the blow (owner, 2026-12-14: make
+# the walk-away swings smoother), so this one pins the body and moves the arm.
+BACK_ATTACK = {
+    "squire": ("Seen from behind, the young boy keeps his back, shoulders and hips facing exactly the same "
+               "way the whole time and does not turn or twist his body at all. Only his sword arm moves: he "
+               "lifts his wooden toy sword straight up above his head and chops it straight down in front of "
+               "him, away from the camera, in one clear bonk, then lowers it back to where it started; the "
+               "shield stays still on his other arm and his feet stay planted"),
+}
+
+
 def prompt_for(fig: str, view: str, strong: bool = False, action: str = "walk", heavy: bool = False,
                march: bool = False, sweep: bool = False, other: bool = False, run: bool = False) -> str:
     if action == "walk" and run and fig in RUN_GAIT:
@@ -254,6 +270,8 @@ def prompt_for(fig: str, view: str, strong: bool = False, action: str = "walk", 
         return f"{HEAVY_BACK_GAIT[fig]}; {FACING[view]}. {TAIL}"
     if heavy and fig in HEAVY_GAIT:
         return f"{HEAVY_GAIT[fig]}; {FACING[view]}. {TAIL}"
+    if action == "attack" and view == "ne" and fig in BACK_ATTACK:
+        return f"{BACK_ATTACK[fig]}; {FACING[view]}. {TAIL}"
     if action == "attack":
         return f"{ATTACK[fig]}; {FACING[view]}. {TAIL}"
     gait = STRONG_GAIT[fig] if strong and fig in STRONG_GAIT else GAIT.get(fig, DEFAULT_GAIT)

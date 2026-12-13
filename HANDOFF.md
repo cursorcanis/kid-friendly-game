@@ -93,22 +93,39 @@ queue is empty, re-submits every job whose mp3 is not yet in
 
 ## Still to do
 
-**START HERE (written 2026-12-07):** the Squire accuracy pass is DONE in both
-games and waiting only on the owner's OK to push.
+**START HERE (written 2026-12-13):** nothing is half-done. The Squire's walking
+work is finished and PUSHED in both repos (main `128f43f`, kid `41176ae`; suites
+623 / 604). He has his own view in all eight directions, sword in his right hand:
+`front` down-right, `front_w` down-left, `back` up-right, `back_w` up-left,
+`front_s` straight down, `back_n` straight up (`ActorSprite.STRAIGHT_SLANT`).
+Clip: https://claude.ai/artifact/6BRxwpHQatVNEMjnjCGnHN
 
-- Clip for the owner: https://claude.ai/artifact/6BRxwpHQatVNEMjnjCGnHN
-  (walks a square twice, then fights; every direction checked against the
-  ground scroll). Down-right picks page: https://claude.ai/artifact/8Sw4cu1dMeA5HCCX3dMdVe
-- **Committed, NOT pushed.** Main repo: `ff129ee`, `59ea1c7`, `b73b806`,
-  `8cba4d2`, `481ea0c`. Kid repo: `90872b7`, `0815de7`, `87e02fe`, `5ee995b`,
-  `5ecce99` (plus this handoff). Suites green: main 620, kid 601.
-  **First thing: ask the owner "push?"** -- on yes, `git push` in both repos.
-- What it is now: down-right = owner's pick **9903** (Klein, sword in his right
-  hand; `_comfyui_generated_assets/_squire_accuracy/stills/squire_east_n9903.png`),
-  walk span 0:45 loop 1.1, swing span 2:27. Down-left = `front_w`, n9802 as
-  painted (no mirror), walk span 4:39 loop 0.6, NEW overhead-chop swing span 0:26.
-  Back views unchanged (walk loop 1.07). Turn hysteresis + face target between
-  swings. All in `_squire_accuracy/` and `_squire_turn/` in the main repo.
+Next, only if the owner wants it (ask, do not start unasked):
+1. **Web version of this kid game on AWS**, for a child and two adults, ~8 h/week.
+   Estimated $0-2/month (S3 + CloudFront free allowance, Cognito login,
+   Lambda + DynamoDB cloud saves) against ~$30-40/month for streaming the Windows
+   build from a g4dn.xlarge (~$0.84/h in Frankfurt incl. Windows). Work needed:
+   Godot web export; the sound bank renders on threads (needs COOP/COEP headers
+   or a single-threaded rework); saves move from user:// to the cloud. The AWS
+   MCP server had no credentials configured in this session.
+2. The swings seen from behind twist his body a little (owner has not objected).
+
+alea: my headless ComfyUI (`game_comfyui.bat`, 127.0.0.1:8000) was started
+2026-12-08 and may still be running; Comfy Desktop is closed. Never run both.
+Tunnel: `ssh -f -N -L 8001:127.0.0.1:8000 alfredo@100.114.92.57`. Do not
+`pkill -f` the tunnel pattern -- it kills the agent's own shell.
+
+How the views were made (main repo `_comfyui_generated_assets/_squire_back_hands/`):
+Klein edits on alea -> mirror if the sword landed in the wrong hand -> Wan walk +
+swing (`comfy_walk.py queue ... --views ne --source ...`) -> BiRefNet mattes
+(`birefnet_job/matte_job.py`) -> `make_sprite.py --view <v> --matted --walk/--attack
+--span --loop-heights`. Pace: loop = steps in the clip x 0.55 body heights (the
+down-right pace); count steps by which foot is forward, not by foot spread --
+from behind the spread is foreshortened and halved the loops once (the wiggle).
+Geometry: walking up-left his LEFT side faces the camera (shield nearest us).
+
+Earlier log:
+
 - **2026-12-12 (latest): straight-up view added** (main `128f43f`, kid `ae41e45`,
   suites 623 / 604): optional `back_n` (like `front_s`), the first walk-away still
   `squire_back_upleft_n9902m`. All eight walking directions now have their own
